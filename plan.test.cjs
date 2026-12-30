@@ -24,6 +24,19 @@ test("96 library states form 12 patterns, six tests miss one reachable Polish pl
   assert.deepEqual(pd.detail(m).compact.retired, [2]);
 });
 
+test("a smaller denominator hides Polish few without changing a single input", () => {
+  const original=locker(), project=example("locker.narrow");
+  const narrow=pd.audit(project), again=pd.audit({...project,exclude:[]});
+  assert.deepEqual(narrow.project.tests,original.project.tests);
+  assert.equal(narrow.current,original.current);
+  assert.equal(narrow.legal,84n);
+  assert.equal(narrow.active.length,32);
+  assert.equal(narrow.missing.length,0);
+  assert.equal(narrow.branches[18].reason,"excluded");
+  assert.deepEqual(pd.summary(narrow).outside,{domain:3,parent:0,excluded:1});
+  assert.deepEqual(pd.summary(again),pd.summary(original));
+});
+
 test("all six suggested values preserve the full prior union and change one field", () => {
   const m = locker();
   const {swap, complete} = m.plans.hint;

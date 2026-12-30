@@ -61,6 +61,7 @@ function build(){
   const node="/* Built from src/core.mjs by build.cjs.\n"+license+"\n*/\n"+runtime+"\nmodule.exports=PluralDeck;\n";
   const samples=Object.fromEntries(["locker","prints","invites"].map(k=>[k,JSON.parse(read("examples/"+k+".json"))]));
   const css="\n"+read("src/style.css");
+  samples.scope=JSON.parse(read("examples/locker.narrow.json"));
   const trial=pickup();
   const js="\n(()=>{\n\"use strict\";\n"+trial.boot+runtime+"\nconst examples="+json(samples)+";\n"+
     read("src/lang.js")+"\n"+read("src/app.js")+"\n})();\n";

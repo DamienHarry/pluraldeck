@@ -194,6 +194,18 @@ function draw(focusId){
     if(undoStack.length)bar.append(btn(t("Undo","撤销"),undo,"flat small","undo","undo"));
     stage.append(bar);
   }
+  if(sample==="scope"){
+    const excluded=m.branches.find(b=>b.reason==="excluded");
+    const inspect=btn(t("See the hidden branch","查看被排除的分支"),
+      ()=>openMap(excluded.id,"outside"),"ghost small","seeExcluded","branch");
+    const restore=btn(t("Restore 96 states","恢复 96 种状态"),()=>{
+      const {exclude,...project}=m.project;
+      setData(project,"locker",true,t("All 96 states restored. Saved cases unchanged.","已恢复 96 种状态，用例保持不变。"));
+      focus("undo");
+    },"primary small","restoreScope");
+    stage.append(box("line changes scopeNote",span("",t("Ruling out 12 locker pickups hides a Polish plural.",
+      "排除自助柜取书的 12 种组合后，一个波兰语复数分支也从统计里消失了。")),box("flex",inspect,restore)));
+  }
   if(view==="cases")stage.append(box("columns",casePanel(),detail==="gap"&&m.missing.length?missingPanel():previewPanel()));
   else stage.append(mapView());
   const link=el("a","flex","GitHub",icon("goto"));
@@ -593,6 +605,7 @@ function samples(){
   const body=dialog(t("Try an example","选择示例"));
   for(const [key,desc] of [
     ["locker",t("One Polish plural is missing. Replace one quantity to keep the suite at six cases.","遗漏了波兰语的一个复数分支。改一个数量，仍然只要六条用例。")],
+    ["scope",t("The same six cases score 32/32. Restore the excluded combinations to find out why.","相同的六条用例能达到 32/32。恢复被排除的组合，看看为什么。")],
     ["prints",t("Four binary controls, six messages and two languages. Why are four tests too few?","四对选项、六条文案、两种语言。为什么四条测试不够？")],
     ["invites",t("A count limit, nested rules and an excluded combination. Three different ways an option falls out of scope.","数量上限、嵌套规则和排除条件。三种不同原因让部分选项无法触发。")]]){
     const item=btn("",()=>sampleData(key),"choice","demo-"+key);
@@ -724,7 +737,7 @@ $("close").onclick=()=>$("modal").close();
 $("modal").onclose=()=>{if(!$("modal").open)$("dialogBody").replaceChildren();};
 safely(()=>{
   const code=location.hash.slice(1).replace(/-(?:zh|en)$/,"");
-  const name=["prints","invites"].includes(code)?code:"locker";
+  const name=["prints","invites","scope"].includes(code)?code:"locker";
   const value=code==="pinned"?{...examples.locker,pins:[2,3]}:examples[name];
   setData(value,name);
   if(code==="map")openMap(m.missing[0]);

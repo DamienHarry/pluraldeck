@@ -69,6 +69,9 @@ h3{font-size:16px;letter-spacing:-.015em}
 #notice,.warning{background:var(--warm);color:var(--negative)}
 .changes button.flat{min-height:30px;padding:3px 8px;color:inherit}
 .changes .flex{flex:1}
+.scopeNote{background:var(--paper);color:var(--ink);border:1px solid var(--line);gap:12px}
+.scopeNote .flex{flex:initial}
+.scopeNote>span{flex:1 1 310px}
 .overview{padding:21px 26px 24px}
 .overview h2{font-size:16px;font-weight:670;letter-spacing:-.018em}
 #outside{padding-inline:0;font-size:13px;gap:4px}

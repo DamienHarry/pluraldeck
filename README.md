@@ -49,6 +49,14 @@ python examples/check_pickup.py --all
 
 A covered option can still contain a bad translation. Coverage helps choose inputs. A separate screen test, a reviewed expectation or a human reader decides whether the output is right.
 
+## Can the same tests reach 100%?
+
+[Try the narrower scope](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#scope-en). The [modified project](examples/locker.narrow.json) keeps all six cases. It excludes locker pickups for 2, 3, 4, 22, 23 and 24 books with either pass. That removes all 12 ways to reach the Polish `few` option inside the locker instruction. The score is now **32/32**.
+
+Select **See the hidden branch**, then **Restore 96 states**. The original gap returns. Update case 02 to reach **33/33** without dropping an input combination.
+
+[BuildSlip can check both numbers](https://damienharry.github.io/DamienHarry/demos/buildslip/#icu). Export **Counts** from the saved cases, or redirect the default CLI output to a file. Use a known good run to choose your minimum number of reachable branches. Two sets of the same size may still cover different options. Review changes to messages and inputs.
+
 ## Start with your own catalog
 
 Save [index.html](index.html) using GitHub's **Download raw file** button. Open it locally, select the pencil, then **Simple example**. Try this small project.

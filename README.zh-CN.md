@@ -45,6 +45,14 @@ python examples/check_pickup.py --all
 
 覆盖一个分支，只能说明选定输入可以走到它。翻译是否正确、文字是否被截断，还需要对照可信预期、真实界面或人工审阅结果来判断。
 
+## 用例没改，为什么能达到 100%？
+
+[打开「缩小范围」示例](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#scope-zh)。[修改后的项目](examples/locker.narrow.json)保留全部六条用例，但排除了在自助柜领取 2、3、4、22、23、24 本书的情况。每个数量有两种凭证。删去这 12 种组合后，再也触发不了自助柜提示里的波兰语 `few` 分支，覆盖率就成了 **32/32**。
+
+点「查看被排除的分支」，再点「恢复 96 种状态」。遗漏重新出现。把用例 02 改成 22 本，就能在完整范围内达到 **33/33**。
+
+[用 BuildSlip 同时检查两个数字](https://damienharry.github.io/DamienHarry/demos/buildslip/#icu-zh)。导出「统计」，或把命令行默认输出保存到文件。参考可信版本设置可达分支下限。数量相同的两组分支仍可能不同，请同时检查文案和取值调整。
+
 ## 换成自己的项目
 
 在 [index.html](index.html) 的 GitHub 页面点 **Download raw file**。保存到本机后打开。在主界面点铅笔，再点「最小示例」，或粘贴下面的 JSON。

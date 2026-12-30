@@ -13,7 +13,8 @@ const languageName=locale=>{
   catch{return locale;}
 };
 const sampleLabel=k=>({
-  locker:t("Library pickup","图书馆取书"),prints:t("Photo prints","照片冲印"),invites:t("Guest list","活动签到")
+  locker:t("Library pickup","图书馆取书"),scope:t("Narrower scope","缩小范围"),
+  prints:t("Photo prints","照片冲印"),invites:t("Guest list","活动签到")
 }[k]||t("Your project","本地项目"));
 const outsideTitle=reason=>({
   domain:t("No matching value","没有对应取值"),parent:t("Parent condition","上层条件冲突"),
