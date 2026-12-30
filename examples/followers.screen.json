@@ -1,0 +1,32 @@
+{
+  "format": "pluraldeck/1",
+  "domains": {
+    "othersCount": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12,
+      21,
+      22,
+      101,
+      102
+    ]
+  },
+  "values": {
+    "name1": "Iris",
+    "name2": "Nora"
+  },
+  "paths": [
+    "/account.familiar_followers_many"
+  ],
+  "tests": [
+    {
+      "othersCount": 1
+    }
+  ]
+}

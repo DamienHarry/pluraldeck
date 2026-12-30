@@ -23,6 +23,8 @@ jobs:
       - run: npm run check
       - name: Compare weighted reachability with individual FormatJS renders
         run: node dev/compare.mjs
+      - name: Compare the version report with independent direct renders and subset search
+        run: node dev/delta.mjs
       - name: Inspect the incomplete saved tests
         id: before
         uses: ./
@@ -45,6 +47,20 @@ jobs:
             en examples/en.json
             zh-CN examples/zh-CN.json
           check: "false"
+      - name: Compare two screens with full coverage and identical saved texts
+        id: alerts
+        uses: ./
+        with:
+          project: examples/alerts.after.json
+          before: examples/alerts.before.json
+          check: "false"
+      - name: Check the two additional cases
+        id: review
+        uses: ./
+        with:
+          project: examples/alerts.review.json
+          before: examples/alerts.before.json
+          gate: unseen
       - name: Verify action outputs
         env:
           BEFORE: ${{ steps.before.outputs.pass }}
@@ -56,6 +72,11 @@ jobs:
           ALL_REACHED: ${{ steps.after.outputs.covered }}
           COMPACT: ${{ steps.prints.outputs.compact }}
           PROVEN: ${{ steps.prints.outputs.proven }}
+          AFFECTED: ${{ steps.alerts.outputs.affected }}
+          UNSEEN: ${{ steps.alerts.outputs.unseen }}
+          EXTRA: ${{ steps.alerts.outputs.add }}
+          REVIEW: ${{ steps.review.outputs.pass }}
+          DIFFERENT: ${{ steps.review.outputs.different }}
         run: |
           test "$BEFORE" = false
           test "$REACHED" = 32
@@ -66,3 +87,8 @@ jobs:
           test "$ALL_REACHED" = 33
           test "$COMPACT" = 5
           test "$PROVEN" = true
+          test "$AFFECTED" = 6
+          test "$UNSEEN" = 3
+          test "$EXTRA" = 2
+          test "$REVIEW" = true
+          test "$DIFFERENT" = true

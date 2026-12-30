@@ -19,7 +19,7 @@ Choose messages that appear together and share argument meanings. If two screens
 
 The [guest list](../examples/invites.json) excludes `{"guests":0,"session":"private"}`. Public sessions with zero guests and private sessions with guests are still allowed.
 
-Use a UTF-8 JSON file. A leading byte order mark is accepted. Duplicate keys, unknown project fields, mixed types in a domain and invalid cases stop the run. JSON numeric inputs use ordinary decimal spelling with at most three fractional digits and absolute value ≤ 1,000,000,000. JavaScript numbers discard trailing zeros. Do not rely on a difference between `1` and `1.0`.
+Use a UTF-8 JSON file. A leading byte order mark is accepted. Duplicate keys, unknown project fields, mixed types in a domain and invalid cases stop the run. JSON numeric inputs use ordinary decimal spelling with at most three fractional digits and absolute value ≤ 1,000,000,000. JavaScript numbers discard trailing zeros. Use `0` in place of signed negative zero. JSON export cannot preserve that sign. Do not rely on a difference between `1` and `1.0`.
 
 ## Read real catalogs
 
@@ -71,6 +71,48 @@ The optional **single edit** is a separate search. It can change one field on on
 | [Project](../examples/locker.compact.json) | Reopen with the selected plan installed. Surviving pins are renumbered |
 
 Replay checks the fixed values and ordered branch index, then re-evaluates the stored inputs under the current rules. Expected text and ordered branch IDs must agree exactly. An intentionally partial set may replay correctly but fail `--check`. Replay assesses the submitted cases independently of pins and does not claim that a particular plan was used. It cannot catch every untested wording change. Locale rules, punctuation and spaces can vary by runtime. Store reviewed expectations and use consistent versions of Node, ICU and the browser.
+
+## Compare versions
+
+Open **Compare → Open two files**. For each version, choose a complete project, or a paths recipe with its locale files. The pencil opens both projects for editing. The **Cases** tab keeps a separate single-screen project. Try [before](../examples/alerts.before.json) and [after](../examples/alerts.after.json) first.
+
+1. Keep the same set of variable names, in any order. Values and exclusions may change. Number `1` and string `"1"` are distinct inputs. Only the intersection of the two permitted sets can have a text difference. Inputs valid on just one side are counted separately. Empty intersections do not pass either check.
+2. A message means one exact locale string and one key, regardless of file order. A changed ID counts as removal and addition. A change to source order, branch labels or tags alone can leave plain text identical. Comparison permits selector-free screens with at least one declared variable. Both sides run in the **same** current ICU environment.
+3. For each matching pair compare the exact rendered strings. Spaces, case and Unicode composition matter. Use **Input and exact text** to inspect whitespace and branch IDs. Formatting tags contribute their contents. A count represents assignments in the domain, never an estimate of user traffic.
+4. Each shared input that changes any text counts once in `states.affected`. Each changed locale and key counts once in `messages.changed`. The number of changed triples of input, locale and key is `messages.occurrences`. Large values are decimal strings.
+5. A changed message is unseen if **none of the new project's saved cases** shows its text changing. The plan retains the new project's existing cases and pins. It adds inputs to expose every unseen message at least once. This can still miss other variants of the same message. Use **Saved cases** to inspect actual saved values. A row in the grouped list may be a different representative.
+
+The solver refines each axis by both versions' selectors and exclusion tests. It cancels equal leading and trailing output tokens on the selected paths. For example, identical interpolated prefixes on both sides cannot affect equality. Any remaining interpolated variable is split into individual values, including the argument of a plural `#`. The renderer checks a representative of each group and replays each actual saved case. Group weights give exact input counts. Grouping guarantees the same set of changed messages, even when the actual text varies. The cover solver then targets changed messages instead of branches. A search limit yields lower and upper bounds.
+
+### Command line and Actions
+
+**Counts** uses `pluraldeck-delta/1`. The [example](../examples/alerts.delta.json) has 6 affected inputs, 3 changed messages and 12 changed triples. The two extra tests in [the extended project](../examples/alerts.review.json) expose all three. `--format changes` includes private strings and inputs. `--format project` appends the proposed tests to the new project. Comparison is separate from `--plan` and `--replay`. Use two runs to check both coverage and wording.
+
+- `--check` or action `gate: all` fails if any shared text changes or the permitted inputs or message identities change.
+- `--check-unseen` or `gate: unseen` fails if scope changes or a changed message is unseen. A previously tested message can change again and pass. Review the actual strings.
+- Neither check compares test lists, pins, source positions or runtime versions. Changes affecting only unreachable outputs are outside this comparison. The default exit without a gate is 0 for valid input. Failed checks exit 1 and invalid input exits 2.
+
+Use this step after checking out PluralDeck. For separate recipes supply `catalogs` and `before_catalogs`, one locale and file per line. In comparison mode the outputs are `pass`, `different`, `scope_changed`, `affected`, `changed_messages`, `unseen`, `add` and `proven`. Set `check: "false"` to report the decision without failing on differences.
+
+```yaml
+- uses: ./
+  with:
+    project: examples/alerts.review.json
+    before: examples/alerts.before.json
+    gate: unseen
+```
+
+### Try a public example
+
+The [follower recipe](../examples/followers.screen.json) contains test values and a pointer. Save Mastodon's [earlier Italian catalog](https://github.com/mastodon/mastodon/blob/5478ef9b32be0c7ac8f86330760485a7531d218a/app/javascript/mastodon/locales/it.json) and [later catalog](https://github.com/mastodon/mastodon/blob/aa681189f3ef03f319cdb8674c3bdb623f6da4f1/app/javascript/mastodon/locales/it.json) as `earlier/it.json` and `newer/it.json` using the raw download. Keep the files outside version control. They are not included here.
+
+```sh
+node pluraldeck.cjs examples/followers.screen.json --catalog it newer/it.json --before examples/followers.screen.json --before-catalog it earlier/it.json --format changes
+```
+
+On these snapshots the text agrees at `othersCount=1`, the saved case. The other 12 declared counts differ. One suggested input is `2`. This illustrates a wording change. It says nothing about the project's own tests or whether the edit was intended.
+
+Comparisons allow up to 50,000 final groups, 4,096 distinct nonempty change patterns, 6 million estimated structural steps, 500,000 budgeted message renders and 64 Mi UTF-16 output units during the comparison. Exceeding a limit stops the comparison without reporting partial results.
 
 ## Work limits
 

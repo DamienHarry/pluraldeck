@@ -128,6 +128,11 @@ function changePin(n){
   }
 }
 function jump(whichView){
+  if(whichView==="compare"&&!comparisonState){
+    startComparison(examples.before,examples.after,"alerts");
+    if(!sample)pairEditor("active");
+    return;
+  }
   view=whichView;
   if(view==="map"){which=m.missing[gap]??m.active[0];filter="all";localeFilter="";mapOffset=Math.floor(which/limit)*limit;}
   draw("nav-"+view);
@@ -170,12 +175,25 @@ function draw(focusId){
   $("views").setAttribute("aria-label",t("Project views","项目视图"));
   $("views").replaceChildren(
     toggle(t("Cases","用例"),()=>jump("cases"),view==="cases","flat","nav-cases","card"),
-    toggle(t("Branch map","分支图"),()=>jump("map"),view==="map","flat","nav-map","branch"));
+    toggle(t("Branch map","分支图"),()=>jump("map"),view==="map","flat","nav-map","branch"),
+    toggle(t("Compare","对比版本"),()=>jump("compare"),view==="compare","flat","nav-compare","compare"));
   const saveApp=glyph("save",t("Save the offline app without your data","保存离线工具，不含导入数据"),
     ()=>save("PluralDeck.html",pristine,"text/html"),"saveApp");
   const langBtn=btn(zh?"English":"中文",()=>{zh=!zh;lastResult="";draw("lang");},"flat lang","lang");
   langBtn.lang=zh?"en":"zh-CN";
   $("actions").replaceChildren(btn(t("Guide","指南"),guide,"flat help","guide","info"),langBtn,saveApp);
+  const stage=$("stage");
+  const link=el("a","flex","GitHub",icon("goto"));
+  link.href="https://github.com/DamienHarry/pluraldeck";link.target="_blank";link.rel="noreferrer";
+  $("foot").replaceChildren(span("flex",icon("lock"),t("Files stay in this tab","文件只在本页处理")),
+    box("flex",view==="compare"?btn(t("How it works","对比原理"),compareHelp,"flat small","compareHelp"):
+      btn(t("Replay fixtures","回放用例"),()=>$("fixtureFile").click(),"flat small","replay"),
+      btn(t("Licenses","许可证"),licenses,"flat small","licenses"),link));
+  if(view==="compare"){
+    drawComparison();
+    if(focusId)focus(focusId);
+    return;
+  }
   const title=view==="map"?t("Branch map","分支图"):m.missing.length?
     t("Which cases did we miss?","哪句文案还没测到？"):t("Every reachable branch is covered","可达分支都已覆盖");
   const subtitle=stateCount(m.legal,"valid state"," 种有效状态")+"   ·   "+stateCount(m.locales.length,"language"," 种语言")+"   ·   "+
@@ -186,7 +204,6 @@ function draw(focusId){
   buttons.append(more,glyph("edit",t("Edit project JSON","编辑项目 JSON"),edit,"edit"),
     btn(t("Open project","打开项目"),()=>$("upload").click(),"primary","open","open"));
   $("hero").replaceChildren(box("intro",el("h1","",title),text(subtitle)),buttons);
-  const stage=$("stage");
   stage.replaceChildren();
   if(lastResult||undoStack.length||lastReplay){
     const completion=lastReplay?t("Replay verified","回放一致")+" · "+lastReplay.covered+" / "+lastReplay.reachable:lastResult;
@@ -208,11 +225,6 @@ function draw(focusId){
   }
   if(view==="cases")stage.append(box("columns",casePanel(),detail==="gap"&&m.missing.length?missingPanel():previewPanel()));
   else stage.append(mapView());
-  const link=el("a","flex","GitHub",icon("goto"));
-  link.href="https://github.com/DamienHarry/pluraldeck";link.target="_blank";link.rel="noreferrer";
-  $("foot").replaceChildren(span("flex",icon("lock"),t("Files stay in this tab","文件只在本页处理")),
-    box("flex",btn(t("Replay fixtures","回放用例"),()=>$("fixtureFile").click(),"flat small","replay"),
-      btn(t("Licenses","许可证"),licenses,"flat small","licenses"),link));
   const active=stage.querySelector(".mapRow[aria-pressed=true]");
   if(active){
     const list=active.parentNode;
@@ -612,17 +624,21 @@ function samples(){
     item.append(box("",el("strong","",sampleLabel(key)),text(desc)),icon("right"));
     body.append(item);
   }
+  body.append(compareExample());
   const trial=el("a","flex trialLink",t("Test two pickup screens","对照两个取书页面"),icon("goto"));
   trial.id="openTrial";trial.href=zh?"#pickup-zh":"#pickup-en";trial.target="_blank";trial.rel="noopener noreferrer";
   body.append(trial);
 }
 function guide(){
+  if(view==="compare")return compareHelp();
   const body=dialog(t("What does a case cover?","一条用例能覆盖什么？"));
   for(const [h,p] of [
     [t("Test a screen state","测试一种页面状态"),t("One case assigns a value to each variable. PluralDeck runs the same case in every locale and message. It counts one option at one selector occurrence as one branch, even when two options have identical text.",
       "每条用例给每个变量一个值。程序用同一组值检查每种语言的每条文案。每个选择器每处出现的每个选项都单独计数，即使两段文字相同。")],
     [t("Start with your messages","换成自己的文案"),t("Use Edit project to paste a pluraldeck/1 document. Or open one JSON project. To pull selected strings out of real catalogs, choose a recipe with paths together with files named en.json, pl.json and so on.",
       "点编辑按钮，粘贴 pluraldeck/1 项目，或打开一份项目 JSON。使用现有词典时，一次选择含 paths 的配置和 en.json、pl.json 等语言文件。")],
+    [t("Compare two versions","对比两个版本"),t("Use Compare to look for visible wording changes, even when every branch is covered. Try the three notification settings.",
+      "选择「对比版本」，查看分支全部覆盖时仍可能出现的文字变化。可以先试三个通知开关的例子。")],
     [t("Choose a plan","选择方案"),t("Click a case to preview its text. Pin cases that must survive. Keep all adds cases. Compact minimizes the total first, then tries to reuse as many saved cases as possible. Check the bounds before replacing a large suite.",
       "点用例预览文案，可将必须保留的用例锁定。「全部保留」只增加用例。「精简」先尽量减少总数，再尽量保留原用例。大规模替换前请查看数量上下界。")],
     [t("Define the boundary","明确范围"),t("Only declared values are considered. A required other fallback may be outside the domain. ICU rules and punctuation vary by runtime. Rich tags are shown as text content. It measures branch reachability. Review translation quality, layout and real usage separately.",
@@ -681,6 +697,26 @@ function exportsPanel(){
     body.append(download);
   }
 }
+async function readLocal(files,replay=false,fresh=()=>true){
+  pd.need(files.length&&files.length<=(replay?1:pd.LIMIT.locales+1),"catalog");
+  const docs=[];
+  for(const file of files){
+    pd.need(file.size<=(replay?pd.LIMIT.output:pd.MAX_BYTES),"size");
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    if(!fresh())return;
+    const doc=pd.decode(bytes,{precise:files.length===1,fixture:replay});
+    docs.push({file,doc,bytes});
+  }
+  if(docs.length===1)return docs[0].doc;
+  const recipes=docs.filter(it=>it.doc?.format==="pluraldeck/1"&&Array.isArray(it.doc.paths));
+  pd.need(recipes.length===1,"catalog");
+  const catalogs=docs.filter(it=>it!==recipes[0]).map(({file,doc})=>{
+    const match=/^([a-z0-9-]+)\.json$/i.exec(file.name);
+    pd.need(match,"catalog");
+    return [match[1],doc];
+  });
+  return pd.attach(pd.decode(recipes[0].bytes),catalogs);
+}
 async function readInputs(files,replay){
   if(!files.length)return;
   const ticket=++inFlight;
@@ -688,33 +724,15 @@ async function readInputs(files,replay){
   const fresh=()=>ticket===inFlight&&current===revision;
   const note=$("notice");note.hidden=true;
   try{
-    pd.need(files.length<=(replay?1:pd.LIMIT.locales+1),"catalog");
-    const docs=[];
-    for(const file of files){
-      pd.need(file.size<=(replay?pd.LIMIT.output:pd.MAX_BYTES),"size");
-      const bytes=new Uint8Array(await file.arrayBuffer());
-      if(!fresh())return;
-      const doc=pd.decode(bytes,{precise:files.length===1,fixture:replay});
-      docs.push({file,doc,bytes});
-    }
+    const project=await readLocal(files,replay,fresh);
+    if(!fresh())return;
     if(replay){
-      const verified=pd.replay(m,docs[0].doc);
+      const verified=pd.replay(m,project);
       lastReplay=pd.summary(verified);lastResult="";
       draw("replay");announce(t("Fixture replay verified","用例回放一致"));return;
     }
-    let project=docs[0].doc;
-    if(docs.length>1){
-      const recipes=docs.filter(it=>it.doc?.format==="pluraldeck/1"&&Array.isArray(it.doc.paths));
-      pd.need(recipes.length===1,"catalog");
-      const catalogs=docs.filter(it=>it!==recipes[0]).map(({file,doc})=>{
-        const match=/^([a-z0-9-]+)\.json$/i.exec(file.name);
-        pd.need(match,"catalog");
-        return [match[1],doc];
-      });
-      project=pd.attach(pd.decode(recipes[0].bytes),catalogs);
-    }
     pd.need(pd.encode(project).length<=pd.MAX_BYTES,"size");
-    if(fresh())setData(project,"",true,t("Local project loaded","已载入本地项目"));
+    setData(project,"",true,t("Local project loaded","已载入本地项目"));
   }catch(err){
     if(fresh())error(err instanceof pd.DeckError?err:new pd.DeckError("file"));
   }
@@ -731,14 +749,30 @@ window.addEventListener("dragover",e=>{
 window.addEventListener("drop",e=>{
   if(!e.dataTransfer?.types.includes("Files"))return;
   e.preventDefault();
-  if(!$("modal").open)safely(()=>readInputs([...e.dataTransfer.files],false));
+  if($("modal").open)return;
+  if(view==="compare")safely(()=>pairEditor("empty",[...e.dataTransfer.files]));
+  else safely(()=>readInputs([...e.dataTransfer.files],false));
 });
 $("close").onclick=()=>$("modal").close();
 $("modal").onclose=()=>{if(!$("modal").open)$("dialogBody").replaceChildren();};
-safely(()=>{
+function demoRoute(initial=false){
   const code=location.hash.slice(1).replace(/-(?:zh|en)$/,"");
+  if(!initial){
+    if(!["","en","zh","locker","pickup","map","pinned","prints","scope","invites","compare","drift"].includes(code))return;
+    if(code==="pickup"){location.reload();return;}
+    if(/(?:#|-)zh$/.test(location.hash))zh=true;
+    if(/(?:#|-)en$/.test(location.hash))zh=false;
+  }
   const name=["prints","invites","scope"].includes(code)?code:"locker";
   const value=code==="pinned"?{...examples.locker,pins:[2,3]}:examples[name];
-  setData(value,name);
+  const pair=code==="compare"||code==="drift";
+  if(initial||!pair)setData(value,name,!initial);
   if(code==="map")openMap(m.missing[0]);
-});
+  if(pair){
+    const prior=comparisonState&&!comparisonState.sample?comparisonState:null;
+    if(code==="compare")startComparison(examples.before,examples.after,"alerts",false,prior);
+    else startComparison(examples.locker,examples.scope,"drift",false,prior);
+  }
+}
+window.addEventListener("hashchange",()=>safely(()=>demoRoute()));
+safely(()=>demoRoute(true));

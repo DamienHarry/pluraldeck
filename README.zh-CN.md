@@ -2,7 +2,7 @@
 
 **6 条测试全部通过，却漏掉了一处波兰语用词错误。**
 
-[试用中文版](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#zh) · [直接比较两个页面](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#pickup-zh) · [English](README.md) · [单文件离线版](index.html)
+[试用中文版](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#zh) · [直接比较两个页面](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#pickup-zh) · [对比版本](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#compare-zh) · [English](README.md) · [单文件离线版](index.html)
 
 给 PluralDeck 一组界面文案、翻译、允许的输入和已有用例，它会找出还没测到的 ICU MessageFormat 分支。你可以查看各语言的实际显示文字，试着只改一个值，或导出一组较小的用例交给界面测试。支持浏览器、命令行和 GitHub Actions。
 
@@ -44,6 +44,26 @@ python examples/check_pickup.py --all
 ```
 
 覆盖一个分支，只能说明选定输入可以走到它。翻译是否正确、文字是否被截断，还需要对照可信预期、真实界面或人工审阅结果来判断。
+
+## 两版都覆盖 18/18，用户会看到相同的文字吗？
+
+[试试三个通知开关](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#compare-zh)。物流、收据和优惠都能分别选邮件或短信。旧版和新版各测了两条用例，全部邮件和全部短信。两条用例的文字都没有变化，**8 种设置中却有 6 种会看到区别**。
+
+[![输入 03 把收据设为短信。新版的中文物流提示也跟着改成了短信。](docs/versions-zh.png)](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#compare-zh)
+
+1. 点输入 03。只有收据选了短信，新版的中文物流提示却也显示短信。切到英文，三条文案都一样。
+2. 点「为什么要补 2 条？」。新版中文文案依次读取了下一个开关。只有两种渠道，三个开关里至少两个相同，一次最多能看出两处错接。两条混合设置可以看全三处。
+3. 点「补入 2 条用例」。现在每一处变化都有用例能发现，仍有 6 种设置的显示文字不一致。再点「接回正确开关」，变化数才降为 0。
+
+对比时用新版项目作主文件，旧版放在 `--before` 后。默认只显示[统计](examples/alerts.delta.json)。明细含实际文字。`--format project` 保留原用例和锁定项，补入建议测试。
+
+```sh
+node pluraldeck.cjs examples/alerts.after.json --before examples/alerts.before.json
+node pluraldeck.cjs examples/alerts.after.json --before examples/alerts.before.json --format changes
+node pluraldeck.cjs examples/alerts.review.json --before examples/alerts.before.json --check-unseen
+```
+
+最后一条命令通过。换成 `--check` 会退出 1，因为文字确实变了。[对比指南](docs/guide.zh-CN.md#对比版本)还介绍如何对比真实词典，以及为什么要单列输入、语言和键的增删。
 
 ## 用例没改，为什么能达到 100%？
 
@@ -131,6 +151,7 @@ npm test
 npm ci --ignore-scripts
 npm run check
 node dev/compare.mjs
+node dev/delta.mjs
 ```
 
 [源码](src/core.mjs)集成了 FormatJS 的 ICU 解析器和格式化组件，并保留[第三方许可](THIRD_PARTY.md)。本项目原创部分采用 [MIT](LICENSE) 许可。欢迎[参与维护](CONTRIBUTING.md)。

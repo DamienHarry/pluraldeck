@@ -1,0 +1,154 @@
+/* Version comparison */
+.versions{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
+.versions>*{min-width:0}
+.deltaHead{padding:22px 25px 16px}
+.deltaHead h2{font-size:16px;font-weight:660}
+.deltaStat .score{margin-top:6px;flex-wrap:wrap}
+.deltaStat .score>*{max-width:100%}
+.deltaStat .score strong{font-size:40px}
+.deltaStat>div{flex:1 1 165px}
+.deltaStat button.badge{font-size:13px;padding:6px 9px}
+.deltaStat button.badge:not(:disabled):hover{color:var(--brand);background:var(--tint)}
+.deltaNotice{color:var(--negative);background:var(--warm)}
+.deltaList{border-top:1px solid var(--line);padding:14px 18px 9px}
+.deltaBar{margin:0 5px 8px}
+.deltaBar select,.versionDetail select{font-size:13px;min-height:36px;padding:6px 8px}
+.deltaHeadings,.deltaRow{display:grid;gap:6px;align-items:center;
+ grid-template-columns:31px minmax(0,1fr) 53px 54px;line-height:1.35;padding:6px 9px;text-align:left}
+.deltaHeadings>*:nth-last-child(-n+2),.switches>span:not(:first-child){text-align:center}
+.switches{grid-template-columns:29px repeat(3,minmax(0,1fr)) 47px 54px}
+.deltaHeadings{font-size:13px;color:var(--muted);font-weight:600;min-height:34px}
+.deltaRow{width:100%;min-height:47px;font-size:14px;font-weight:500;border-radius:0;border-width:1px 0 0;position:relative}
+.deltaRow[aria-pressed=true],.deltaRow[aria-pressed=true]:not(:disabled):hover{background:var(--tint);color:var(--brand);border-color:transparent;border-radius:10px}
+.deltaRow[aria-pressed=true]::before{content:"";position:absolute;left:0;top:11px;bottom:11px;background:var(--brand);width:3px;border-radius:5px}
+.deltaRow[aria-pressed=true]+.deltaRow{border-color:transparent}
+.deltaRow .rank{font-size:13px;color:var(--muted)}
+.deltaRow[aria-pressed=true] .rank{color:var(--brand);font-weight:700}
+.via,.hits,.using{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.via svg{width:16px;height:16px}
+.via.email svg{color:var(--muted)}
+.via.sms svg{color:var(--brand)}
+.deltaRow .hits,.using{color:var(--muted);font-size:13px;font-weight:570}
+.deltaRow .changed{background:var(--warm);color:var(--negative);justify-self:center;padding:3px 7px;border-radius:7px;min-width:25px}
+.deltaRow .tested{color:var(--green)}
+.deltaRow .proposed,#whyDelta{color:var(--brand);font-weight:650}
+.deltaRow .assign{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0;min-width:0}
+.deltaRow .assignValues{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:pre-wrap;overflow:hidden;font-size:13px;min-width:0}
+.versionDetail{padding:24px 25px 20px}
+.versionDetail .deltaChips{margin:14px 0 17px;gap:8px}
+.deltaChips .via{padding:5px 10px;font-size:13px;font-weight:550;border-radius:8px;background:var(--soft);color:var(--muted)}
+.deltaChips .via span{color:var(--ink);font-weight:650}
+.deltaChips .via.sms{background:var(--tint);color:var(--brand)}
+.deltaChips .sms span{color:var(--brand)}
+.localeEdit{border-top:1px solid var(--line);padding:15px 0}
+.localeEdit .line{margin-bottom:10px}
+.traceChange{display:flex;align-items:center;gap:6px;font:13px/1.4 var(--mono);color:var(--muted)}
+.traceChange span{min-width:0}
+.traceChange svg{width:14px;height:14px}
+.traceChange span:last-child{color:var(--brand)}
+.versionLine{display:grid;align-items:baseline;grid-template-columns:54px minmax(0,1fr);gap:8px;background:var(--soft);
+ border-radius:10px;padding:9px 13px}
+.versionLine.after{margin-top:5px;background:var(--tint)}
+.versionLine .edition{font-weight:600;font-size:13px;color:var(--muted)}
+.versionLine.after .edition{color:var(--brand)}
+.versionLine .rendered{font-size:17px;line-height:1.5;white-space:pre-wrap;margin:0}
+.versionLine .rendered mark{background:transparent;color:var(--negative);text-decoration:underline;text-underline-offset:3px}
+.versionLine.after .rendered mark{color:var(--brand)}
+.unchangedList{border-top:1px solid var(--line);font-size:14px}
+.unchangedList summary{padding:10px 0;font-size:13px;font-weight:550;cursor:pointer;color:var(--muted)}
+.unchangedList summary:hover{color:var(--brand)}
+.unchangedList .sameRow{margin:0 0 11px}
+.unchangedList .unchanged{white-space:pre-wrap;font-size:16px}
+button.rawCase{padding-left:0;color:var(--brand);justify-content:start}
+.sameBanner,.deltaHint{margin:12px 0 15px;line-height:1.65;font-size:14px}
+.deltaHint{color:var(--muted)}
+.sameBanner{background:var(--mint);color:var(--green);padding:11px 14px;border-radius:12px}
+.deltaActions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px}
+.deltaActions button{min-height:43px}
+.deltaActions .primary,.deltaActions .allSeen{flex:1 1 auto}
+.allSeen{color:var(--green);font-size:14px;font-weight:600}
+#dialogBody .pairFields{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pairField textarea{margin:9px 0 0;min-height:135px;height:35vh}
+#dialogBody .witness>div{min-width:0;flex:1}
+@media(max-width:1060px){
+ .top .wrap{gap:13px}
+ nav button.flat{padding:7px 9px}
+ .deltaList{padding:13px 10px 9px}
+ .deltaHead{padding:18px 18px 14px}
+ .versionDetail{padding:18px}
+ .deltaHeadings,.deltaRow{gap:4px}
+ .switches{grid-template-columns:25px repeat(3,minmax(0,1fr)) 39px 45px}
+ .deltaRow .via{font-size:13px;gap:4px}
+}
+@media(min-width:691px) and (max-width:880px){
+ .top .brand{font-size:19px;gap:6px}
+ .top .brand svg{width:30px;height:30px}
+ nav{gap:1px}
+ nav button.flat{font-size:13px;gap:5px}
+ #actions .help svg,nav button.flat svg{display:none}
+ #actions .lang{padding-inline:7px}
+}
+@media(max-width:880px){
+ .versions{grid-template-columns:minmax(0,1fr)}
+ .versions .inspector{grid-row:auto}
+ .versions .deltaList{max-height:385px;overflow:auto;overscroll-behavior-inline:contain;scroll-padding-block:9px}
+ .versions .deltaList:focus-within{outline-offset:0}
+ .versions .deltaRow:focus-visible{outline-offset:-3px}
+}
+@media(max-width:690px){
+ nav{gap:16px}
+ nav button.flat{padding:9px 2px;font-size:13px;gap:6px}
+ .deltaStat .score strong{font-size:32px}
+ .deltaStat .score{font-size:20px;gap:6px}
+ .deltaHead{padding:14px 15px}
+ .deltaHead h2,.versionDetail h2{font-size:15px}
+ .deltaStat button.badge{font-size:12px;padding:5px 7px}
+ .deltaStat button.badge svg:last-child{display:none}
+ .deltaBar{gap:4px;margin-bottom:2px}
+ .deltaBar .meta{font-size:12px}
+ .deltaHeadings,.deltaRow{grid-template-columns:29px minmax(0,1fr) 43px 42px;padding:6px;gap:4px}
+ .switches{grid-template-columns:21px repeat(3,minmax(0,1fr)) 33px 36px}
+ .deltaHeadings,.deltaRow .using,.deltaRow .hits,.traceChange,.deltaRow .rank,.deltaRow .assignValues{font-size:12px}
+ .deltaRow{min-height:42px}
+ .deltaRow .via{font-size:12px}
+ .versionDetail{padding:16px}
+ .versionDetail .deltaChips{gap:6px}
+ .deltaChips .via{font-size:12px;gap:5px;padding:5px 8px}
+ .versionLine{padding:9px;grid-template-columns:46px minmax(0,1fr)}
+ .versionLine .edition{font-size:12px}
+ .versionLine .rendered{font-size:16px}
+ .deltaActions button{font-size:13px;padding:7px 9px}
+ #dialogBody .pairFields{grid-template-columns:minmax(0,1fr)}
+ .pairField textarea{height:21vh}
+}
+@media(max-width:445px){
+ nav{gap:12px}
+ nav button.flat{font-size:13px}
+ .deltaHeadings,.deltaRow{gap:3px}
+ .deltaRow .via svg,.deltaBar .meta{display:none}
+ .deltaRow .via.sms{color:var(--brand);font-weight:600}
+ .deltaRow .hits,.deltaRow .using,.deltaHeadings{font-size:11px}
+ .deltaRow .via{font-size:12px}
+ .switches{grid-template-columns:17px repeat(3,minmax(0,1fr)) 28px 33px}
+ .deltaHead h2{font-size:14px}
+ .deltaStat>div{flex-basis:145px}
+ .deltaChips .via{gap:3px;padding:5px}
+}
+@media(max-width:365px){
+ nav button.flat svg,.deltaActions .ghost svg{display:none}
+ nav{gap:16px}
+ .deltaStat button.badge svg{display:none}
+ .deltaRow .via,.deltaRow .rank{font-size:11px}
+}
+
+.deltaPeek,.deltaBack{display:none}
+@media(max-width:880px){
+ .versions .demoSettings{max-height:none}
+ button.deltaPeek{display:flex;justify-content:space-between;background:var(--tint);color:var(--brand);
+ border-color:transparent;margin-top:10px;width:100%;font-size:13px;padding:8px 10px}
+ .deltaPeek>span{min-width:0}
+ .deltaPeek .flex{gap:5px;margin-left:auto}
+ .deltaPeek svg{width:15px;height:15px}
+ .versionDetail button.deltaBack{display:flex;color:var(--brand);margin:8px auto -3px}
+}
+@media(max-width:365px){button.deltaPeek{font-size:12px;gap:5px;padding:7px}}

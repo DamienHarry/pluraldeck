@@ -21,7 +21,7 @@ function pick(el,value,rules){
   return hasOption(category)?category:"other";
 }
 
-function compile(data){
+function compile(data,comparison){
   const {locales,keys,names,values,messages,lists}=data;
   const branches=[],sites=[],texts=[],roots=[],ruleCache=new Map();
   const selectors=lists.map(()=>[]);
@@ -44,13 +44,35 @@ function compile(data){
         "EXPECT_ARGUMENT_CLOSING_BRACE","INVALID_TAG"].includes(err?.message)?err.message:undefined;
       throw new DeckError("syntax",{...context,line,column,problem});
     }
-    const tags=new Set();
+    const tags=new Set(),pieces=[];
+    // Plain output is a concatenation of active leaves. Keep the same
+    // document order as the renderer. A piece's identity implies equal
+    // output across two projects at the same locale and input.
+    function piece(parent,el){
+      if(!comparison)return;
+      const guard=parent<0?0n:bit(parent);
+      let name,identity;
+      if(el.type===TYPE.literal)identity=[el.type,el.value];
+      else if(el.type===TYPE.pound){
+        // FormatJS resets the current plural inside a nested select.
+        const site=parent<0?null:sites[branches[parent].site];
+        if(!site||site.type==="select")return;
+        name=site.name;
+        identity=[el.type,name,site.offset];
+      }else{
+        const key=el.value;
+        if(names.includes(key))name=key;
+        identity=[el.type,raw.slice(el.location.start.offset,el.location.end.offset),
+          name===undefined?values[key]:null];
+      }
+      pieces.push({guard,name,identity:JSON.stringify(identity)});
+    }
     function visit(elements,parent,depth){
       need(depth<=24,"branches",context);
       const children=[];
       for(const el of elements){
         need(++size<=12000,"branches",context);
-        if(el.type===TYPE.literal||el.type===TYPE.pound)continue;
+        if(el.type===TYPE.literal||el.type===TYPE.pound){piece(parent,el);continue;}
         const name=el.value,index=names.indexOf(name);
         const where={...context,line:el.location.start.line,column:el.location.start.column};
         need(argName(name),"name",where);
@@ -90,6 +112,7 @@ function compile(data){
           need(el.type===TYPE.argument||el.type===TYPE.number,"style",where);
           need((index>=0||has(values,name))&&(el.type!==TYPE.number||typeof v==="number"),"argument",where);
           if(typeof el.style==="string")need(["integer","percent"].includes(el.style),"style",where);
+          piece(parent,el);
         }
       }
       return children;
@@ -97,12 +120,12 @@ function compile(data){
     const children=visit(ast,-1,0);
     roots.push(...children);
     const formatter=new IntlMessageFormat(ast,locale);
-    return {locale,key,raw,formatter,children,tags:[...tags],context};
+    return {locale,key,raw,formatter,children,tags:[...tags],context,pieces};
   }
   for(const [l,locale] of locales.entries()){
     for(const [k,key] of keys.entries())texts.push(compileText(locale,key,{locale:l+1,key:k+1}));
   }
-  need(branches.length,"plain");
+  need(comparison||branches.length,"plain");
   return {roots,sites,branches,texts,selectors};
 }
 
@@ -153,8 +176,8 @@ export function follow(roots,classes,ids){
   return mask;
 }
 
-export function model(project){
-  const data=validate(project),compiled=compile(data);
+export function model(project,{comparison=false}={}){
+  const data=validate(project),compiled=compile(data,comparison);
   const {roots,branches}=compiled;
   const part=partition(data,compiled);
   const signatures=new Map();

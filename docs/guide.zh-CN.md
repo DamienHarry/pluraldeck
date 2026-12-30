@@ -19,7 +19,7 @@
 
 [活动签到](../examples/invites.json)中排除了 `{"guests":0,"session":"private"}`。公开场允许 0 人，非公开场允许有人签到。
 
-文件使用 UTF-8 JSON，可有字节顺序标记。发现重复键、未知项目字段、同一列表中混合类型或非法用例时停止。项目中的数字采用普通十进制形式，绝对值不超过 10 亿，最多三位小数。JavaScript 数字不保留小数末尾的零，因此不能靠 `1` 和 `1.0` 区分词形。
+JSON 导出无法保留负零的符号，请用 `0`。文件使用 UTF-8 JSON，可有字节顺序标记。发现重复键、未知项目字段、同一列表中混合类型或非法用例时停止。项目中的数字采用普通十进制形式，绝对值不超过 10 亿，最多三位小数。JavaScript 数字不保留小数末尾的零，因此不能靠 `1` 和 `1.0` 区分词形。
 
 ## 读取现有词典
 
@@ -71,6 +71,48 @@ node pluraldeck.cjs examples/screen.json --catalog en examples/en.json --catalog
 | [项目](../examples/locker.compact.json) | 重新打开已采用所选方案的项目，保留下来的锁定项自动重新编号 |
 
 回放先核对固定值和有序分支表，再按当前规则重新检查文件里的输入。预期文字和分支路径必须完全一致。回放正确的部分用例仍可能无法通过 `--check`。回放独立核对提交的用例，不评价锁定项是否保留、是否选用指定方案，也无法发现所有未经测试的文案变化。语言规则、标点和空白可能随环境改变，建议保存人工确认的预期结果，并统一 Node.js、ICU 和浏览器版本。
+
+## 对比版本
+
+在「对比版本 → 导入两版」中，为每一侧分别选择项目文件，或一起选中 paths 配置和各语言词典。铅笔可以同时编辑两份配置。切到「用例」时会看到单独保存的单页项目。可先试[旧版](../examples/alerts.before.json)和[新版](../examples/alerts.after.json)。
+
+1. 两边变量名集合需要相同，排列顺序不限。取值和排除条件可以不同。数字 `1` 和字符串 `"1"` 是两种输入。只有两版都允许的输入才会对比文字。只在一侧有效的输入会单列出来。两侧没有共同输入时，两种检查都会报错。
+2. 同一语言代码与同一键名的组合算一条文案。调整文件顺序不影响配对，改名算移除和新增。源文件里移动选择器位置、更换分支名或调整标签，显示文字可能完全一致。对比模式允许没有选择器的项目，仍须声明至少一个变量。两份项目使用当前环境下同一套 ICU 规则。
+3. 逐字对比每条实际显示文字，包括空格、大小写和 Unicode 组合方式。点「输入与完整文字」可检查空格和分支编号。富文本只显示标签内的文字。输入组合没有使用频率权重，不能从数量推算用户比例。
+4. 多条文案同时变化时，这组输入只在 `states.affected` 中计一次。同一文案在多组输入下变化，也只在 `messages.changed` 里计一次。按输入、语言和键名三者一起统计时，变化总数在 `messages.occurrences`。较大的数量用十进制字符串表示。
+5. 如果**新版所有已有用例**都看不到某条文案的变化，这条就算遗漏。补测保留新版全部用例和锁定项，让每条遗漏文案至少出现一次。同一键的其他文字变体仍可能漏掉。点「已有用例」查看原始取值。分组列表里显示的只是组内代表。
+
+先根据两版选择器和排除条件给变量取值分组。对当前路径输出的片段，去除两边相同的前后部分。例如两边开头都有相同的动态人名，它不影响剩余文字是否相等。对剩余片段中参与插值的变量逐个取值，复数标记 `#` 关联的变量也包括在内。两边实际渲染每组代表，并独立回放全部新版用例。同一组内，变化的文案键相同，实际文字仍可能不同。按组内输入数量精确计数。之后使用集合覆盖算法，目标改为会显示差异的文案。搜索达到上限时标注上下界。
+
+### 命令行和工作流
+
+默认输出 `pluraldeck-delta/1` [统计](../examples/alerts.delta.json)。通知示例有 6 组受影响输入、3 条变化文案，合计 12 处变化。[补好用例的项目](../examples/alerts.review.json)多了两条输入，能发现三条文案的变化。`--format changes` 会输出原始输入和文字。`--format project` 给新版补入建议用例。对比模式不与 `--plan` 或 `--replay` 同用。需要同时检查分支覆盖和两版文字时运行两次。
+
+- `--check` 或工作流 `gate: all` 遇到任何文字变化、合法输入集合变化或语言和键名组合变化时失败。
+- `--check-unseen` 或 `gate: unseen` 在有变化的文案未被新版用例发现、或对比范围改变时失败。原用例已经能看见一条文案的变化时，这条文案再改也可能通过。请人工核对实际文字。
+- 两种规则都不对比用例清单、锁定项、源码位置或运行时版本。只影响不可达结果的修改不会进入统计。命令行不指定检查规则时，输入有效就返回 0。检查不通过返回 1，输入或用法有误返回 2。
+
+检出 PluralDeck 仓库后可以使用下面的步骤。使用配置文件时分别传入 `catalogs` 和 `before_catalogs`，每行一个语言代码和文件名。对比模式输出 `pass`、`different`、`scope_changed`、`affected`、`changed_messages`、`unseen`、`add` 和 `proven`。设置 `check: "false"` 只报告结果，差异不会使任务失败。
+
+```yaml
+- uses: ./
+  with:
+    project: examples/alerts.review.json
+    before: examples/alerts.before.json
+    gate: unseen
+```
+
+### 用公开词典复现
+
+[关注人数示例](../examples/followers.screen.json)只包含模拟取值和一个指针。用 GitHub 的原始文件下载功能，把 Mastodon 的[较早意大利语词典](https://github.com/mastodon/mastodon/blob/5478ef9b32be0c7ac8f86330760485a7531d218a/app/javascript/mastodon/locales/it.json)和[较新词典](https://github.com/mastodon/mastodon/blob/aa681189f3ef03f319cdb8674c3bdb623f6da4f1/app/javascript/mastodon/locales/it.json)另存为 `earlier/it.json` 和 `newer/it.json`。原词典不随本项目分发，请保存在版本控制以外的位置。
+
+```sh
+node pluraldeck.cjs examples/followers.screen.json --catalog it newer/it.json --before examples/followers.screen.json --before-catalog it earlier/it.json --format changes
+```
+
+在这两个快照中，原有用例 `othersCount=1` 的文字相同，其余 12 个数量的文字都有变化。补测建议会给出 `2`。这只展示了一个文字改动，无法据此判断原项目如何测试或修改用意。
+
+版本对比的上限为 50,000 个最终分组、4,096 种非空变化模式、600 万估算结构遍历步骤、50 万次文案渲染预算和 64 Mi 个 UTF-16 输出单元。超过限制时停止，不提供不完整的对比结论。
 
 ## 处理上限
 

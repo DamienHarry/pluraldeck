@@ -1,0 +1,56 @@
+{
+  "format": "pluraldeck/1",
+  "domains": {
+    "delivery": [
+      "email",
+      "sms"
+    ],
+    "receipts": [
+      "email",
+      "sms"
+    ],
+    "offers": [
+      "email",
+      "sms"
+    ]
+  },
+  "messages": {
+    "en": {
+      "shippingStatus": "Delivery updates{delivery, select, sms { by text} other { by email}}",
+      "purchaseProof": "Receipts{receipts, select, sms { by text} other { by email}}",
+      "promotions": "Offers{offers, select, sms { by text} other { by email}}"
+    },
+    "es": {
+      "shippingStatus": "Envíos{delivery, select, sms { por SMS} other { por correo}}",
+      "purchaseProof": "Recibos{receipts, select, sms { por SMS} other { por correo}}",
+      "promotions": "Ofertas{offers, select, sms { por SMS} other { por correo}}"
+    },
+    "zh-CN": {
+      "shippingStatus": "{receipts, select, sms {通过短信接收} other {通过邮件接收}}物流进度",
+      "purchaseProof": "{offers, select, sms {通过短信接收} other {通过邮件接收}}电子收据",
+      "promotions": "{delivery, select, sms {通过短信接收} other {通过邮件接收}}优惠消息"
+    }
+  },
+  "tests": [
+    {
+      "delivery": "email",
+      "receipts": "email",
+      "offers": "email"
+    },
+    {
+      "delivery": "sms",
+      "receipts": "sms",
+      "offers": "sms"
+    },
+    {
+      "delivery": "email",
+      "receipts": "sms",
+      "offers": "email"
+    },
+    {
+      "delivery": "email",
+      "receipts": "email",
+      "offers": "sms"
+    }
+  ]
+}

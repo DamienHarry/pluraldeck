@@ -2,7 +2,7 @@
 
 **Six tests passed. None would catch the wrong Polish word.**
 
-[Try PluralDeck](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#en) · [Compare the two screens](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#pickup-en) · [中文](README.zh-CN.md) · [Single-file HTML](index.html)
+[Try PluralDeck](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#en) · [Compare the two screens](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#pickup-en) · [Compare versions](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#compare-en) · [中文](README.zh-CN.md) · [Single-file HTML](index.html)
 
 PluralDeck finds the branches of ICU MessageFormat strings that your test inputs miss. Give it a screen, its translations and allowed inputs. It shows what would render, suggests a small set of cases and exports fixtures for UI tests. It runs locally in a browser or Node.js.
 
@@ -48,6 +48,26 @@ python examples/check_pickup.py --all
 ```
 
 A covered option can still contain a bad translation. Coverage helps choose inputs. A separate screen test, a reviewed expectation or a human reader decides whether the output is right.
+
+## Two versions, both at 18/18. Do they say the same thing?
+
+[Try the notification settings](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#compare-en). Delivery, receipts and offers each use email or SMS. Both versions pass the two existing text snapshots, all email and all SMS. **Six of eight settings still show changes.**
+
+[![Only receipts use SMS in input 03. The new Chinese delivery message incorrectly says SMS as well.](docs/versions.png)](https://damienharry.github.io/DamienHarry/demos/pluraldeck/#compare-en)
+
+1. Select input 03. Only receipts use SMS. In Chinese, delivery now reads the receipt switch. Select English to see three unchanged messages.
+2. Select **Why 2 more?** Each label reads the next switch in a cycle. With three switches and two channels, two must agree. One input exposes at most two crossed labels. Two mixed settings expose all three.
+3. **Add 2 tests** gives every changed message a test. Six settings still differ. **Fix the wiring** brings that number to zero.
+
+Use the new project as the main file and pass the earlier version to `--before`. The default [counts](examples/alerts.delta.json) omit text. The detailed report includes actual strings. Use `--format project` to append the suggested cases, keeping the saved tests and pins.
+
+```sh
+node pluraldeck.cjs examples/alerts.after.json --before examples/alerts.before.json
+node pluraldeck.cjs examples/alerts.after.json --before examples/alerts.before.json --format changes
+node pluraldeck.cjs examples/alerts.review.json --before examples/alerts.before.json --check-unseen
+```
+
+The last command passes. Running it with `--check` instead exits 1 because the text still changed. The [comparison guide](docs/guide.md#compare-versions) includes a real-catalog example and explains how changes in scope are handled.
 
 ## Can the same tests reach 100%?
 
@@ -134,6 +154,7 @@ npm test
 npm ci --ignore-scripts
 npm run check
 node dev/compare.mjs
+node dev/delta.mjs
 ```
 
 The [source](src/core.mjs) uses the FormatJS ICU parser and formatter under their [original licenses](THIRD_PARTY.md). PluralDeck's own code is [MIT](LICENSE). [Contributing](CONTRIBUTING.md)

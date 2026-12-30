@@ -60,11 +60,13 @@ function build(){
   const license=read("LICENSE").trimEnd()+"\n\n"+notice;
   const node="/* Built from src/core.mjs by build.cjs.\n"+license+"\n*/\n"+runtime+"\nmodule.exports=PluralDeck;\n";
   const samples=Object.fromEntries(["locker","prints","invites"].map(k=>[k,JSON.parse(read("examples/"+k+".json"))]));
-  const css="\n"+read("src/style.css");
+  const css="\n"+read("src/style.css")+"\n"+read("src/versions.css");
+  samples.before=JSON.parse(read("examples/alerts.before.json"));
+  samples.after=JSON.parse(read("examples/alerts.after.json"));
   samples.scope=JSON.parse(read("examples/locker.narrow.json"));
   const trial=pickup();
   const js="\n(()=>{\n\"use strict\";\n"+trial.boot+runtime+"\nconst examples="+json(samples)+";\n"+
-    read("src/lang.js")+"\n"+read("src/app.js")+"\n})();\n";
+    read("src/lang.js")+"\n"+read("src/versions.js")+"\n"+read("src/app.js")+"\n})();\n";
   if(/<\/script/i.test(js)||/<\/style/i.test(css))throw Error("Unexpected closing tag.");
   const values={CSS:css,JS:js,CSS_HASH:digest(css),JS_HASH:digest(js),NOTICES:html(license),
     PICKUP:trial.display,PICKUP_HASH:trial.hash};

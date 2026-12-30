@@ -25,6 +25,8 @@ export const messages=Object.freeze({
   selector:["Declare every selector in domains. Use numbers for plural and selectordinal.","每个选择器都应在 domains 里声明。plural 和 selectordinal 需要数字。"],
   argument:["Declare text arguments in values or domains. Number formatters need numbers.","请在 values 或 domains 里提供参数。数字格式需要数字。"],
   style:["Use plain arguments, numbers, select, plural, selectordinal or rich-text tags. Preformat dates and times.","支持普通参数、数字、select、plural、selectordinal 和富文本标签。日期和时间请预先格式化。"],
+  align:["Use the same variable names in both projects. Domain values and exclusions can differ.","请让两份项目使用相同的变量名。取值范围和排除条件可以不同。"],
+  compareWork:["The two versions have too many distinct inputs or renders. Compare fewer messages or values.","两个版本合并后的输入组合或渲染次数过多。请减少文案或取值后比较。"],
   plain:["Include at least one select, plural or selectordinal across the selected messages.","所选文案中至少需要一个 select、plural 或 selectordinal。"],
   branches:["Too many message branches. Choose fewer keys or locales.","文案分支过多，请减少键或语言数量。"],
   work:["Too many combinations to check completely. Narrow the value lists or split by screen.","完整检查需要处理的组合过多，请缩小取值范围或按页面拆分。"],
@@ -41,6 +43,7 @@ export class DeckError extends Error{
   }
   local(zh=false){
     const c=this.context,notes=[];
+    if(c.side)notes.push(c.side==="before"?(zh?"旧版":"Before"):(zh?"新版":"After"));
     if(c.row)notes.push((zh?"用例 ":"Case ")+c.row);
     if(c.locale)notes.push((zh?"语言 ":"Locale ")+c.locale);
     if(c.key)notes.push((zh?"文案 ":"Message ")+c.key);
@@ -57,7 +60,7 @@ export const closed=(x,keys)=>object(x)&&Object.keys(x).every(k=>keys.includes(k
 export const sameKeys=(x,keys)=>object(x)&&Object.keys(x).length===keys.length&&keys.every(k=>has(x,k));
 const valid=(s,n)=>typeof s==="string"&&s.length<=n&&!/[\uD800-\uDFFF]/u.test(s);
 const safe=(s,n=96)=>valid(s,n)&&!!s.trim()&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(s);
-const numbers=n=>typeof n==="number"&&Number.isFinite(n)&&Math.abs(n)<=1e9&&Math.round(n*1000)/1000===n;
+const numbers=n=>typeof n==="number"&&Number.isFinite(n)&&!Object.is(n,-0)&&Math.abs(n)<=1e9&&Math.round(n*1000)/1000===n;
 export const argName=name=>safe(name)&&!["__proto__","prototype","constructor"].includes(name);
 export const scalar=v=>typeof v==="string"?valid(v,256):numbers(v);
 
@@ -175,7 +178,7 @@ export function validate(project){
     need(closed(rule,names)&&Object.keys(rule).length,"exclude");
     return Object.entries(rule).map(([k,v])=>{
       const i=names.indexOf(k);
-      need(sets[i].has(v),"exclude");
+      need(!Object.is(v,-0)&&sets[i].has(v),"exclude");
       return [i,v];
     });
   });
@@ -184,7 +187,7 @@ export function validate(project){
     const c={row:idx+1};
     need(sameKeys(row,names),"tests",c);
     const v=names.map(k=>row[k]);
-    need(v.every((x,i)=>sets[i].has(x))&&allowed(v),"tests",c);
+    need(v.every((x,i)=>!Object.is(x,-0)&&sets[i].has(x))&&allowed(v),"tests",c);
     return v;
   }
   need(Array.isArray(tests)&&tests.length<=LIMIT.tests,"tests");

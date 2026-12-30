@@ -195,3 +195,77 @@ test("the standalone page carries the actual CSP hashes and third-party notices"
   assert.doesNotMatch(html,/<script[^>]*\ssrc=|<link[^>]*href=["']https?:/i);
   assert.doesNotMatch(read("src/app.js"),/innerHTML|localStorage|indexedDB|sessionStorage|fetch\s*\(/);
 });
+
+const old="examples/alerts.before.json",now="examples/alerts.after.json";
+const pair=[now,"--before",old];
+
+test("version checks report anonymous counts and require deliberate disclosure",t=>{
+  const r=cmd(...pair,"--check");
+  assert.equal(r.status,1);
+  assert.equal(JSON.parse(r.stdout).messages.unseen,3);
+  assert.ok(!/delivery|receipts|promotions|通过|SMS|zh-CN|alerts/.test(r.stdout+r.stderr));
+  const detail=cmd(...pair,"--format","changes");
+  assert.equal(detail.status,0);
+  assert.equal(JSON.parse(detail.stdout).append.length,2);
+  assert.match(detail.stdout,/通过短信/);
+  const dir=fixture(t),next=path.join(dir,"extended.json");
+  assert.equal(cmd(...pair,"--check-unseen","--format","project","--output",next).status,1);
+  assert.equal(cmd(...pair,"--format","project","--output",next).status,2);
+  assert.equal(JSON.parse(fs.readFileSync(next)).tests.length,4);
+  assert.equal(cmd(next,"--before",old,"--check").status,1);
+  assert.equal(cmd(next,"--before",old,"--check-unseen").status,0);
+  assert.equal(cmd(old,"--before",old,"--check").status,0);
+  assert.equal(cmd("examples/locker.narrow.json","--before",sample,"--check-unseen").status,1);
+});
+
+test("old and new catalog recipes stay separate and the old syntax error is localized",t=>{
+  const recipe="examples/screen.json",info=["en","examples/en.json"],zh=["zh-CN","examples/zh-CN.json"];
+  const r=cmd(recipe,"--catalog",...info,"--catalog",...zh,"--before",recipe,
+    "--before-catalog",...zh,"--before-catalog",...info,"--check");
+  assert.equal(r.status,0);
+  assert.equal(JSON.parse(r.stdout).messages.shared,12);
+  const file=path.join(fixture(t),marker);
+  fs.writeFileSync(file,'{"'+marker+'":');
+  const e=cmd(now,"--before",file,"--zh");
+  assert.equal(e.status,2);
+  assert.match(e.stderr,/旧版/);
+  assert.ok(!e.stderr.includes(marker));
+});
+
+test("no comparison modifier can be silently ignored",()=>{
+  for(const parts of [[sample,"--before-catalog","en",sample],[sample,"--check-unseen"],
+    [sample,"--format","changes"],[...pair,"--check","--check-unseen"],[...pair,"--format","fixtures"],
+    [...pair,"--plan","append"],[...pair,"--replay",kept],[...pair,"--before",old]]){
+    const r=cmd(...parts);
+    assert.equal(r.status,2);
+    assert.equal(r.stdout,"");
+  }
+});
+
+test("action gates handle scope drift, reviewed text, old recipes and count-only logs",t=>{
+  const alert={INPUT_PROJECT:now,INPUT_BEFORE:old,INPUT_LANGUAGE:"zh-CN"};
+  const r=action(t,alert);
+  assert.equal(r.status,1);
+  assert.deepEqual(r.outputs,{pass:"false",different:"true",scope_changed:"false",affected:"6",
+    changed_messages:"3",unseen:"3",add:"2",proven:"true"});
+  assert.match(r.summary,/共同输入/);
+  assert.ok(!/delivery|receipts|promotions|通过|SMS|zh-CN|alerts/.test(r.stdout+r.stderr+r.summary));
+  const n=action(t,{INPUT_BEFORE:sample,INPUT_PROJECT:"examples/locker.narrow.json",INPUT_GATE:"unseen"});
+  assert.equal(n.status,1);assert.equal(n.outputs.scope_changed,"true");
+  assert.equal(n.outputs.unseen,"0");
+  const catalogs="zh-CN examples/zh-CN.json\nen examples/en.json";
+  const recipe=action(t,{INPUT_PROJECT:"examples/screen.json",INPUT_BEFORE:"examples/screen.json",
+    INPUT_CATALOGS:catalogs,INPUT_BEFORE_CATALOGS:catalogs,INPUT_GATE:"unseen"});
+  assert.equal(recipe.status,0);
+  assert.equal(recipe.outputs.different,"false");
+  const ext=action(t,{...alert,INPUT_PROJECT:"examples/alerts.review.json",INPUT_GATE:"unseen"});
+  assert.equal(ext.status,0);assert.equal(ext.outputs.unseen,"0");assert.equal(ext.outputs.different,"true");
+  assert.equal(action(t,{...alert,INPUT_CHECK:"false"}).status,0);
+  for(const invalid of [{INPUT_BEFORE:"../"+marker},{INPUT_GATE:"unseen"},{INPUT_GATE:"unknown"},
+    {INPUT_BEFORE_CATALOGS:"en "+marker},{...alert,INPUT_REPLAY:kept},{...alert,INPUT_BEFORE_CATALOGS:"fr ../../"+marker}]){
+    const e=action(t,{...invalid,INPUT_CHECK:"false"});
+    assert.equal(e.status,2);
+    assert.deepEqual(e.outputs,{});
+    assert.ok(!e.stderr.includes(marker));
+  }
+});
