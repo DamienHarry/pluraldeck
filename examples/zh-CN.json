@@ -1,0 +1,10 @@
+{
+  "prints": {
+    "paper": "{finish, select, matte {{trim, select, border {哑光留白边} other {哑光无边}}} other {{trim, select, border {亮光留白边} other {亮光无边}}}}",
+    "mount": "{finish, select, matte {{size, select, square {方形纹理纸} other {竖幅纹理纸}}} other {{size, select, square {方形涂层纸} other {竖幅涂层纸}}}}",
+    "tone": "{finish, select, matte {{ink, select, mono {柔和黑白} other {柔和彩色}}} other {{ink, select, mono {浓郁黑白} other {鲜明彩色}}}}",
+    "crop": "{trim, select, border {{size, select, square {方形白框} other {竖幅白框}}} other {{size, select, square {方形满版} other {竖幅满版}}}}",
+    "proof": "{trim, select, border {{ink, select, mono {黑白留边样张} other {彩色留边样张}}} other {{ink, select, mono {黑白满版样张} other {彩色满版样张}}}}",
+    "file": "{size, select, square {{ink, select, mono {方形灰度文件} other {方形彩色文件}}} other {{ink, select, mono {竖幅灰度文件} other {竖幅彩色文件}}}}"
+  }
+}

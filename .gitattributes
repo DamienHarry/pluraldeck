@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+core.cjs linguist-generated=true
+index.html linguist-generated=true

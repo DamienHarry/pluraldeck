@@ -1,0 +1,21 @@
+{
+  "name": "pluraldeck",
+  "version": "0.1.0",
+  "description": "Find a small set of screen states that reaches each ICU message branch across languages.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "node --test *.test.cjs",
+    "build": "node build.cjs",
+    "check": "node build.cjs --check",
+    "demo": "node pluraldeck.cjs examples/locker.json"
+  },
+  "devDependencies": {
+    "@formatjs/icu-messageformat-parser": "3.5.24",
+    "esbuild": "0.28.2",
+    "intl-messageformat": "13.1.0"
+  }
+}

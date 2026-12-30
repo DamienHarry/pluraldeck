@@ -1,0 +1,1007 @@
+{
+  "format": "pluraldeck-fixtures/1",
+  "branches": [
+    {
+      "id": 1,
+      "locale": "en",
+      "key": "ready",
+      "parent": null,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "one",
+      "line": 1,
+      "column": 21,
+      "states": "4",
+      "outside": null
+    },
+    {
+      "id": 2,
+      "locale": "en",
+      "key": "ready",
+      "parent": null,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 42,
+      "states": "92",
+      "outside": null
+    },
+    {
+      "id": 3,
+      "locale": "en",
+      "key": "collect",
+      "parent": null,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "locker",
+      "line": 1,
+      "column": 23,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 4,
+      "locale": "en",
+      "key": "collect",
+      "parent": 3,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "one",
+      "line": 1,
+      "column": 44,
+      "states": "2",
+      "outside": null
+    },
+    {
+      "id": 5,
+      "locale": "en",
+      "key": "collect",
+      "parent": 3,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 87,
+      "states": "46",
+      "outside": null
+    },
+    {
+      "id": 6,
+      "locale": "en",
+      "key": "collect",
+      "parent": null,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 135,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 7,
+      "locale": "en",
+      "key": "collect",
+      "parent": 6,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "one",
+      "line": 1,
+      "column": 156,
+      "states": "2",
+      "outside": null
+    },
+    {
+      "id": 8,
+      "locale": "en",
+      "key": "collect",
+      "parent": 6,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 190,
+      "states": "46",
+      "outside": null
+    },
+    {
+      "id": 9,
+      "locale": "en",
+      "key": "access",
+      "parent": null,
+      "name": "pass",
+      "type": "select",
+      "offset": 0,
+      "option": "member",
+      "line": 1,
+      "column": 23,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 10,
+      "locale": "en",
+      "key": "access",
+      "parent": 9,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "locker",
+      "line": 1,
+      "column": 46,
+      "states": "24",
+      "outside": null
+    },
+    {
+      "id": 11,
+      "locale": "en",
+      "key": "access",
+      "parent": 9,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 78,
+      "states": "24",
+      "outside": null
+    },
+    {
+      "id": 12,
+      "locale": "en",
+      "key": "access",
+      "parent": null,
+      "name": "pass",
+      "type": "select",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 112,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 13,
+      "locale": "pl",
+      "key": "ready",
+      "parent": null,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "one",
+      "line": 1,
+      "column": 21,
+      "states": "4",
+      "outside": null
+    },
+    {
+      "id": 14,
+      "locale": "pl",
+      "key": "ready",
+      "parent": null,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "few",
+      "line": 1,
+      "column": 43,
+      "states": "24",
+      "outside": null
+    },
+    {
+      "id": 15,
+      "locale": "pl",
+      "key": "ready",
+      "parent": null,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "many",
+      "line": 1,
+      "column": 68,
+      "states": "68",
+      "outside": null
+    },
+    {
+      "id": 16,
+      "locale": "pl",
+      "key": "ready",
+      "parent": null,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 92,
+      "states": "0",
+      "outside": "domain"
+    },
+    {
+      "id": 17,
+      "locale": "pl",
+      "key": "collect",
+      "parent": null,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "locker",
+      "line": 1,
+      "column": 23,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 18,
+      "locale": "pl",
+      "key": "collect",
+      "parent": 17,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "one",
+      "line": 1,
+      "column": 44,
+      "states": "2",
+      "outside": null
+    },
+    {
+      "id": 19,
+      "locale": "pl",
+      "key": "collect",
+      "parent": 17,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "few",
+      "line": 1,
+      "column": 78,
+      "states": "12",
+      "outside": null
+    },
+    {
+      "id": 20,
+      "locale": "pl",
+      "key": "collect",
+      "parent": 17,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "many",
+      "line": 1,
+      "column": 115,
+      "states": "34",
+      "outside": null
+    },
+    {
+      "id": 21,
+      "locale": "pl",
+      "key": "collect",
+      "parent": 17,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 153,
+      "states": "0",
+      "outside": "domain"
+    },
+    {
+      "id": 22,
+      "locale": "pl",
+      "key": "collect",
+      "parent": null,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 193,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 23,
+      "locale": "pl",
+      "key": "collect",
+      "parent": 22,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "one",
+      "line": 1,
+      "column": 214,
+      "states": "2",
+      "outside": null
+    },
+    {
+      "id": 24,
+      "locale": "pl",
+      "key": "collect",
+      "parent": 22,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "few",
+      "line": 1,
+      "column": 249,
+      "states": "12",
+      "outside": null
+    },
+    {
+      "id": 25,
+      "locale": "pl",
+      "key": "collect",
+      "parent": 22,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "many",
+      "line": 1,
+      "column": 287,
+      "states": "34",
+      "outside": null
+    },
+    {
+      "id": 26,
+      "locale": "pl",
+      "key": "collect",
+      "parent": 22,
+      "name": "books",
+      "type": "cardinal",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 326,
+      "states": "0",
+      "outside": "domain"
+    },
+    {
+      "id": 27,
+      "locale": "pl",
+      "key": "access",
+      "parent": null,
+      "name": "pass",
+      "type": "select",
+      "offset": 0,
+      "option": "member",
+      "line": 1,
+      "column": 23,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 28,
+      "locale": "pl",
+      "key": "access",
+      "parent": 27,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "locker",
+      "line": 1,
+      "column": 46,
+      "states": "24",
+      "outside": null
+    },
+    {
+      "id": 29,
+      "locale": "pl",
+      "key": "access",
+      "parent": 27,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 83,
+      "states": "24",
+      "outside": null
+    },
+    {
+      "id": 30,
+      "locale": "pl",
+      "key": "access",
+      "parent": null,
+      "name": "pass",
+      "type": "select",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 119,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 31,
+      "locale": "zh-CN",
+      "key": "collect",
+      "parent": null,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "locker",
+      "line": 1,
+      "column": 23,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 32,
+      "locale": "zh-CN",
+      "key": "collect",
+      "parent": null,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 40,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 33,
+      "locale": "zh-CN",
+      "key": "access",
+      "parent": null,
+      "name": "pass",
+      "type": "select",
+      "offset": 0,
+      "option": "member",
+      "line": 1,
+      "column": 23,
+      "states": "48",
+      "outside": null
+    },
+    {
+      "id": 34,
+      "locale": "zh-CN",
+      "key": "access",
+      "parent": 33,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "locker",
+      "line": 1,
+      "column": 46,
+      "states": "24",
+      "outside": null
+    },
+    {
+      "id": 35,
+      "locale": "zh-CN",
+      "key": "access",
+      "parent": 33,
+      "name": "mode",
+      "type": "select",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 61,
+      "states": "24",
+      "outside": null
+    },
+    {
+      "id": 36,
+      "locale": "zh-CN",
+      "key": "access",
+      "parent": null,
+      "name": "pass",
+      "type": "select",
+      "offset": 0,
+      "option": "other",
+      "line": 1,
+      "column": 79,
+      "states": "48",
+      "outside": null
+    }
+  ],
+  "values": {},
+  "cases": [
+    {
+      "input": {
+        "books": 1,
+        "mode": "locker",
+        "pass": "member"
+      },
+      "expected": [
+        {
+          "locale": "en",
+          "key": "ready",
+          "text": "1 book ready",
+          "branches": [
+            1
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "collect",
+          "text": "Collect your book from the locker.",
+          "branches": [
+            3,
+            4
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "access",
+          "text": "Scan your library card.",
+          "branches": [
+            9,
+            10
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "ready",
+          "text": "1 książka czeka",
+          "branches": [
+            13
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "collect",
+          "text": "Odbierz książkę ze skrytki.",
+          "branches": [
+            17,
+            18
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "access",
+          "text": "Zeskanuj kartę biblioteczną.",
+          "branches": [
+            27,
+            28
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "ready",
+          "text": "1 本书可取",
+          "branches": []
+        },
+        {
+          "locale": "zh-CN",
+          "key": "collect",
+          "text": "请到自助柜取书。",
+          "branches": [
+            31
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "access",
+          "text": "请刷借书证。",
+          "branches": [
+            33,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "books": 22,
+        "mode": "locker",
+        "pass": "guest"
+      },
+      "expected": [
+        {
+          "locale": "en",
+          "key": "ready",
+          "text": "22 books ready",
+          "branches": [
+            2
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "collect",
+          "text": "Collect your 22 books from the locker.",
+          "branches": [
+            3,
+            5
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "access",
+          "text": "Use your pickup code.",
+          "branches": [
+            12
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "ready",
+          "text": "22 książki czekają",
+          "branches": [
+            14
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "collect",
+          "text": "Odbierz 22 książki ze skrytki.",
+          "branches": [
+            17,
+            19
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "access",
+          "text": "Użyj kodu odbioru.",
+          "branches": [
+            30
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "ready",
+          "text": "22 本书可取",
+          "branches": []
+        },
+        {
+          "locale": "zh-CN",
+          "key": "collect",
+          "text": "请到自助柜取书。",
+          "branches": [
+            31
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "access",
+          "text": "请使用取书码。",
+          "branches": [
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "books": 5,
+        "mode": "locker",
+        "pass": "member"
+      },
+      "expected": [
+        {
+          "locale": "en",
+          "key": "ready",
+          "text": "5 books ready",
+          "branches": [
+            2
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "collect",
+          "text": "Collect your 5 books from the locker.",
+          "branches": [
+            3,
+            5
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "access",
+          "text": "Scan your library card.",
+          "branches": [
+            9,
+            10
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "ready",
+          "text": "5 książek czeka",
+          "branches": [
+            15
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "collect",
+          "text": "Odbierz 5 książek ze skrytki.",
+          "branches": [
+            17,
+            20
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "access",
+          "text": "Zeskanuj kartę biblioteczną.",
+          "branches": [
+            27,
+            28
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "ready",
+          "text": "5 本书可取",
+          "branches": []
+        },
+        {
+          "locale": "zh-CN",
+          "key": "collect",
+          "text": "请到自助柜取书。",
+          "branches": [
+            31
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "access",
+          "text": "请刷借书证。",
+          "branches": [
+            33,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "books": 1,
+        "mode": "desk",
+        "pass": "guest"
+      },
+      "expected": [
+        {
+          "locale": "en",
+          "key": "ready",
+          "text": "1 book ready",
+          "branches": [
+            1
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "collect",
+          "text": "Your book is at the desk.",
+          "branches": [
+            6,
+            7
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "access",
+          "text": "Use your pickup code.",
+          "branches": [
+            12
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "ready",
+          "text": "1 książka czeka",
+          "branches": [
+            13
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "collect",
+          "text": "Odbierz książkę przy ladzie.",
+          "branches": [
+            22,
+            23
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "access",
+          "text": "Użyj kodu odbioru.",
+          "branches": [
+            30
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "ready",
+          "text": "1 本书可取",
+          "branches": []
+        },
+        {
+          "locale": "zh-CN",
+          "key": "collect",
+          "text": "请到前台取书。",
+          "branches": [
+            32
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "access",
+          "text": "请使用取书码。",
+          "branches": [
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "books": 22,
+        "mode": "desk",
+        "pass": "member"
+      },
+      "expected": [
+        {
+          "locale": "en",
+          "key": "ready",
+          "text": "22 books ready",
+          "branches": [
+            2
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "collect",
+          "text": "Your 22 books are at the desk.",
+          "branches": [
+            6,
+            8
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "access",
+          "text": "Show your library card.",
+          "branches": [
+            9,
+            11
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "ready",
+          "text": "22 książki czekają",
+          "branches": [
+            14
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "collect",
+          "text": "Odbierz 22 książki przy ladzie.",
+          "branches": [
+            22,
+            24
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "access",
+          "text": "Pokaż kartę biblioteczną.",
+          "branches": [
+            27,
+            29
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "ready",
+          "text": "22 本书可取",
+          "branches": []
+        },
+        {
+          "locale": "zh-CN",
+          "key": "collect",
+          "text": "请到前台取书。",
+          "branches": [
+            32
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "access",
+          "text": "请出示借书证。",
+          "branches": [
+            33,
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "books": 5,
+        "mode": "desk",
+        "pass": "guest"
+      },
+      "expected": [
+        {
+          "locale": "en",
+          "key": "ready",
+          "text": "5 books ready",
+          "branches": [
+            2
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "collect",
+          "text": "Your 5 books are at the desk.",
+          "branches": [
+            6,
+            8
+          ]
+        },
+        {
+          "locale": "en",
+          "key": "access",
+          "text": "Use your pickup code.",
+          "branches": [
+            12
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "ready",
+          "text": "5 książek czeka",
+          "branches": [
+            15
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "collect",
+          "text": "Odbierz 5 książek przy ladzie.",
+          "branches": [
+            22,
+            25
+          ]
+        },
+        {
+          "locale": "pl",
+          "key": "access",
+          "text": "Użyj kodu odbioru.",
+          "branches": [
+            30
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "ready",
+          "text": "5 本书可取",
+          "branches": []
+        },
+        {
+          "locale": "zh-CN",
+          "key": "collect",
+          "text": "请到前台取书。",
+          "branches": [
+            32
+          ]
+        },
+        {
+          "locale": "zh-CN",
+          "key": "access",
+          "text": "请使用取书码。",
+          "branches": [
+            36
+          ]
+        }
+      ]
+    }
+  ]
+}

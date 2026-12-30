@@ -1,0 +1,68 @@
+name: Verify PluralDeck
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Run the shipped code before installing anything
+        run: npm test
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - name: Compare weighted reachability with individual FormatJS renders
+        run: node dev/compare.mjs
+      - name: Inspect the incomplete saved tests
+        id: before
+        uses: ./
+        with:
+          project: examples/locker.json
+          check: "false"
+      - name: Replay all six compact fixtures
+        id: after
+        uses: ./
+        with:
+          project: examples/locker.json
+          replay: examples/locker.expected.json
+          language: zh-CN
+      - name: Read selected keys from two catalog files
+        id: prints
+        uses: ./
+        with:
+          project: examples/screen.json
+          catalogs: |
+            en examples/en.json
+            zh-CN examples/zh-CN.json
+          check: "false"
+      - name: Verify action outputs
+        env:
+          BEFORE: ${{ steps.before.outputs.pass }}
+          REACHED: ${{ steps.before.outputs.covered }}
+          MISSED: ${{ steps.before.outputs.missed }}
+          OUTSIDE: ${{ steps.before.outputs.outside }}
+          ADDED: ${{ steps.before.outputs.add }}
+          AFTER: ${{ steps.after.outputs.pass }}
+          ALL_REACHED: ${{ steps.after.outputs.covered }}
+          COMPACT: ${{ steps.prints.outputs.compact }}
+          PROVEN: ${{ steps.prints.outputs.proven }}
+        run: |
+          test "$BEFORE" = false
+          test "$REACHED" = 32
+          test "$MISSED" = 1
+          test "$OUTSIDE" = 3
+          test "$ADDED" = 1
+          test "$AFTER" = true
+          test "$ALL_REACHED" = 33
+          test "$COMPACT" = 5
+          test "$PROVEN" = true

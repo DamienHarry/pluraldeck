@@ -1,0 +1,65 @@
+{
+  "format": "pluraldeck/1",
+  "domains": {
+    "finish": [
+      "matte",
+      "gloss"
+    ],
+    "trim": [
+      "border",
+      "full"
+    ],
+    "size": [
+      "square",
+      "portrait"
+    ],
+    "ink": [
+      "mono",
+      "color"
+    ]
+  },
+  "messages": {
+    "en": {
+      "/prints/paper": "{finish, select, matte {{trim, select, border {Matte with white border} other {Borderless matte}}} other {{trim, select, border {Glossy with white border} other {Borderless gloss}}}}",
+      "/prints/mount": "{finish, select, matte {{size, select, square {Square, textured stock} other {Portrait, textured stock}}} other {{size, select, square {Square, coated stock} other {Portrait, coated stock}}}}",
+      "/prints/tone": "{finish, select, matte {{ink, select, mono {Soft blacks} other {Gentle color}}} other {{ink, select, mono {Deep blacks} other {Vivid color}}}}",
+      "/prints/crop": "{trim, select, border {{size, select, square {Square with a white frame} other {Portrait with a white frame}}} other {{size, select, square {Full square} other {Full portrait}}}}",
+      "/prints/proof": "{trim, select, border {{ink, select, mono {Black & white proof with margins} other {Color proof with margins}}} other {{ink, select, mono {Full-bleed black & white proof} other {Full-bleed color proof}}}}",
+      "/prints/file": "{size, select, square {{ink, select, mono {Square grayscale file} other {Square color file}}} other {{ink, select, mono {Portrait grayscale file} other {Portrait color file}}}}"
+    },
+    "zh-CN": {
+      "/prints/paper": "{finish, select, matte {{trim, select, border {哑光留白边} other {哑光无边}}} other {{trim, select, border {亮光留白边} other {亮光无边}}}}",
+      "/prints/mount": "{finish, select, matte {{size, select, square {方形纹理纸} other {竖幅纹理纸}}} other {{size, select, square {方形涂层纸} other {竖幅涂层纸}}}}",
+      "/prints/tone": "{finish, select, matte {{ink, select, mono {柔和黑白} other {柔和彩色}}} other {{ink, select, mono {浓郁黑白} other {鲜明彩色}}}}",
+      "/prints/crop": "{trim, select, border {{size, select, square {方形白框} other {竖幅白框}}} other {{size, select, square {方形满版} other {竖幅满版}}}}",
+      "/prints/proof": "{trim, select, border {{ink, select, mono {黑白留边样张} other {彩色留边样张}}} other {{ink, select, mono {黑白满版样张} other {彩色满版样张}}}}",
+      "/prints/file": "{size, select, square {{ink, select, mono {方形灰度文件} other {方形彩色文件}}} other {{ink, select, mono {竖幅灰度文件} other {竖幅彩色文件}}}}"
+    }
+  },
+  "tests": [
+    {
+      "finish": "matte",
+      "trim": "border",
+      "size": "square",
+      "ink": "mono"
+    },
+    {
+      "finish": "matte",
+      "trim": "full",
+      "size": "portrait",
+      "ink": "mono"
+    },
+    {
+      "finish": "gloss",
+      "trim": "border",
+      "size": "portrait",
+      "ink": "color"
+    },
+    {
+      "finish": "gloss",
+      "trim": "full",
+      "size": "square",
+      "ink": "color"
+    }
+  ]
+}

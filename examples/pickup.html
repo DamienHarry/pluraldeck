@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Library pickup · PluralDeck example</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:#22233b;
+ margin:0;background:#f3f3fa;overflow-wrap:anywhere}
+body,button,select{font-variant-numeric:tabular-nums}
+main{width:min(980px,100% - 40px);margin:0 auto;padding:30px 0}
+header,.line,.identity,.lab,.status,.pass{display:flex;align-items:center;gap:10px}
+header,.line{justify-content:space-between;flex-wrap:wrap}
+.identity{font-size:19px;font-weight:720;letter-spacing:-.04em}
+.identity b{color:#fff;background:#583bd3;padding:2px 9px;border-radius:9px;font-size:20px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;line-height:1.3;margin:25px 0 8px}
+p{color:#52546f}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+label{display:grid;gap:6px;font-weight:620;font-size:14px}
+button,select{font:inherit;color:inherit;max-width:100%;min-width:0;background:#fff;border:1px solid #d3d4e6;
+ padding:8px 12px;border-radius:10px;min-height:40px;cursor:pointer}
+button:not(#lang){background:#5840cd;color:white;font-weight:600;border-color:transparent}
+button:hover,select:hover{border-color:#573ad0;box-shadow:0 3px 10px #28235414}
+:focus-visible{outline:3px solid #583bd3;outline-offset:3px}
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+section{min-width:0}
+h2{font-size:14px;color:#555675;font-weight:620;margin-bottom:8px}
+.ticket{border:1px solid #e0dfed;border-radius:20px;background:#fff;box-shadow:0 4px 16px #23205407}
+.details{padding:23px 25px}
+.status{color:#573acb;font-weight:700;letter-spacing:.095em;font-size:12px}
+.status b{margin-left:auto;white-space:nowrap;color:#65637c;font-weight:500;font-family:monospace}
+svg{height:24px;width:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h3{font-size:clamp(22px,2.4vw,27px);letter-spacing:-.025em;line-height:1.25;margin:16px 0 8px}
+[data-message=collect]{color:#35354f;font-size:clamp(16px,2vw,19px);line-height:1.6;width:fit-content;border-radius:5px}
+.pass{padding:18px 25px;border-top:1px dashed #d9d8e7;color:#50526c}
+.pass svg{height:20px;width:20px;color:#6453bc}
+.pass p{color:inherit}
+#old [data-message].changed{color:#973811;background:#fff0df;box-shadow:0 0 0 3px #fff0df}
+#fixed [data-message].changed{color:#0d6247;background:#e3f7ee;box-shadow:0 0 0 3px #e3f7ee}
+#finding{margin-top:19px;display:flex;align-items:start;gap:10px;color:#423997;min-height:42px}
+#finding::before{content:"";flex:none;border-radius:50%;margin-top:7px;width:8px;height:8px;background:#6343d8}
+#finding.diff{color:#7d391a}
+#finding.diff::before{background:#e17b39}
+.line{margin-top:8px;border-top:1px solid #dcdeeb;padding-top:18px}
+.lab{flex-wrap:wrap}
+.lab button{font-size:14px;min-height:38px}
+a{color:#5431c0;text-underline-offset:3px}
+@media(max-width:760px){
+ main{width:calc(100% - 30px);padding:16px 0}
+ .controls{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:15px}
+ .screens{grid-template-columns:minmax(0,1fr);gap:15px}
+ .details{padding:15px 18px}
+ .pass{padding:12px 18px}
+ h3{margin-top:10px}
+ h1{margin-top:14px}
+ #finding{margin-top:15px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="identity"><b aria-hidden="true">P</b>PluralDeck</div><button id="lang" lang="zh-CN">中文</button></header>
+<h1 id="question"></h1>
+<p id="story"></p>
+<div class="controls">
+ <label><span id="languageLabel"></span><select id="locale"><option value="pl">Polski</option><option value="en">English</option><option value="zh-CN">中文</option></select></label>
+ <label><span id="countLabel"></span><select id="books"></select></label>
+ <label><span id="modeLabel"></span><select id="mode"><option value="locker"></option><option value="desk"></option></select></label>
+ <label><span id="passLabel"></span><select id="pass"><option value="guest"></option><option value="member"></option></select></label>
+</div>
+<div class="screens">
+ <section id="old"><h2></h2></section>
+ <section id="fixed"><h2></h2></section>
+</div>
+<p role="status" id="finding"></p>
+<div class="line">
+ <div class="lab"><button id="original"></button><button id="suggested"></button></div>
+ <a href="../index.html" id="open"></a>
+</div>
+<template id="receipt">
+ <div class="ticket">
+  <div class="details">
+   <div class="status">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0 0 4h13V17M8 7h7m-7 4h4"/></svg>
+    <span data-site></span><b aria-hidden="true">A · 048</b>
+   </div>
+   <h3 data-message="ready"></h3>
+   <p data-message="collect"></p>
+  </div>
+  <div class="pass">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>
+   <p data-message="access"></p>
+  </div>
+ </div>
+</template>
+</main>
+<script>
+"use strict";
+// Two small independent screens. Deliberately keep one old regression
+// here so a test can show the difference between two six-case suites.
+const get=id=>document.getElementById(id);
+let zh=/(?:#|-)zh$/.test(location.hash)||!/(?:#|-)en$/.test(location.hash)&&navigator.language.startsWith("zh");
+const t=(a,b)=>zh?b:a;
+for(const id of ["old","fixed"])get(id).append(get("receipt").content.cloneNode(true));
+for(let n=1;n<=24;n++)get("books").add(new Option(String(n),String(n)));
+function renderReceipt({n,locker,member,language},old){
+  const one=n===1;
+  if(language==="en")return {
+    site:"EAST LIBRARY",
+    ready:n+(one?" book ready":" books ready"),
+    collect:locker?(one?"Collect your book from the locker.":"Collect your "+n+" books from the locker."):
+      (one?"Your book is at the desk.":"Your "+n+" books are at the desk."),
+    access:member?(locker?"Scan your library card.":"Show your library card."):"Use your pickup code."
+  };
+  if(language==="zh-CN")return {
+    site:"城东图书馆",ready:n+" 本书可取",collect:locker?"请到自助柜取书。":"请到前台取书。",
+    access:member?(locker?"请刷借书证。":"请出示借书证。"):"请使用取书码。"
+  };
+  const few=new Intl.PluralRules("pl").select(n)==="few";
+  // Old locker copy handled only singular and many. The heading and desk were correct.
+  const noun=one?"książkę":n+(few&&(!old||!locker)?" książki":" książek");
+  return {
+    site:"BIBLIOTEKA WSCHODNIA",
+    ready:n+(one?" książka czeka":few?" książki czekają":" książek czeka"),
+    collect:"Odbierz "+noun+(locker?" ze skrytki.":" przy ladzie."),
+    access:member?(locker?"Zeskanuj kartę biblioteczną.":"Pokaż kartę biblioteczną."):"Użyj kodu odbioru."
+  };
+}
+function update(){
+  const language=get("locale").value;
+  const input={n:Number(get("books").value),locker:get("mode").value==="locker",
+    member:get("pass").value==="member",language};
+  const old=renderReceipt(input,true),fixed=renderReceipt(input,false);
+  let changed=false;
+  for(const id of ["old","fixed"]){
+    const ticket=get(id).querySelector(".ticket"),data=id==="old"?old:fixed;
+    ticket.lang=language;
+    ticket.querySelector("[data-site]").textContent=data.site;
+    for(const node of ticket.querySelectorAll("[data-message]")){
+      const k=node.dataset.message,change=old[k]!==fixed[k];
+      node.textContent=data[k];
+      node.classList.toggle("changed",change);changed||=change;
+    }
+  }
+  get("finding").classList.toggle("diff",changed);
+  get("finding").textContent=changed?
+    t("The old locker message used the wrong Polish noun. The heading was already correct.",
+      "旧版自助柜提示里的波兰语名词用错了。标题一直是正确的。"):
+    t("All three messages match in this state. Try 22 books in Polish at the locker.",
+      "这组输入下三条文案都相同。可试试波兰语、自助柜、22 本书。");
+}
+function pick(n){
+  get("books").value=String(n);get("mode").value="locker";get("pass").value="guest";get("locale").value="pl";
+  update();
+}
+function labels(){
+  document.documentElement.lang=zh?"zh-CN":"en";
+  document.title=t("Library pickup · PluralDeck example","图书馆取书 · PluralDeck 示例");
+  get("lang").lang=zh?"en":"zh-CN";
+  get("lang").textContent=zh?"English":"中文";
+  get("question").textContent=t("Which test catches the wrong word?","哪条用例能找出错词？");
+  get("story").textContent=t("Compare two versions of the same pickup screen. The first has one deliberate translation error.",
+    "比较两个版本的取书页。旧版特意保留了一处翻译错误。");
+  get("languageLabel").textContent=t("Language","页面语言");
+  get("countLabel").textContent=t("Books","取书数量");
+  get("modeLabel").textContent=t("Pickup","取书方式");
+  get("passLabel").textContent=t("Access","取书凭证");
+  get("mode").options[0].textContent=t("Locker","自助柜");
+  get("mode").options[1].textContent=t("Desk","前台");
+  get("pass").options[0].textContent=t("Guest code","访客码");
+  get("pass").options[1].textContent=t("Library card","借书证");
+  get("old").querySelector("h2").textContent=t("Before the fix","修复前");
+  get("fixed").querySelector("h2").textContent=t("After the fix","修复后");
+  get("original").textContent=t("Saved case 02 · 12","原用例 02 · 12 本");
+  get("suggested").textContent=t("Suggested · 22","修改建议 · 22 本");
+  get("open").textContent=t("Inspect the missing branch →","查看遗漏的分支 →");
+  get("open").hash=zh?"zh":"en";
+  update();
+}
+document.querySelectorAll("select").forEach(s=>s.addEventListener("change",update));
+get("lang").onclick=()=>{zh=!zh;labels();};
+get("original").onclick=()=>pick(12);
+get("suggested").onclick=()=>pick(22);
+if(get("open").getAttribute("href").startsWith("#")){
+  get("open").onclick=event=>{
+    event.preventDefault();
+    location.hash=zh?"zh":"en";
+    location.reload();
+  };
+}
+pick(22);labels();
+</script>
+</body>
+</html>

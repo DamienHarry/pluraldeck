@@ -1,0 +1,40 @@
+name: PluralDeck
+description: Check that saved input cases exercise each reachable ICU message branch across locales.
+author: DamienHarry
+branding:
+  icon: layers
+  color: purple
+inputs:
+  project:
+    description: Workspace-relative JSON project or catalog recipe
+    required: true
+  catalogs:
+    description: One locale and workspace-relative JSON catalog per line, separated by a space
+    default: ""
+  replay:
+    description: Optional workspace-relative fixture file to verify instead of the saved cases
+    default: ""
+  check:
+    description: Fail on missed branches. Invalid data and fixture mismatches always fail.
+    default: "true"
+  language:
+    description: Summary language, en or zh-CN
+    default: en
+outputs:
+  pass:
+    description: Whether every reachable branch was reached by the evaluated cases
+  covered:
+    description: Number of reached branches
+  missed:
+    description: Number of reachable branches the cases missed
+  outside:
+    description: Number of branches outside the specified domain and constraints
+  add:
+    description: New cases in the suggested append plan
+  compact:
+    description: Total cases in the suggested compact plan
+  proven:
+    description: Whether the compact plan has a proven minimum number of cases
+runs:
+  using: node24
+  main: action.cjs

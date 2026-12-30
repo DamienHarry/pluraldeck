@@ -1,0 +1,66 @@
+{
+  "format": "pluraldeck/1",
+  "domains": {
+    "books": {
+      "from": 1,
+      "to": 24
+    },
+    "mode": [
+      "locker",
+      "desk"
+    ],
+    "pass": [
+      "guest",
+      "member"
+    ]
+  },
+  "messages": {
+    "en": {
+      "ready": "{books, plural, one {# book ready} other {# books ready}}",
+      "collect": "{mode, select, locker {{books, plural, one {Collect your book from the locker.} other {Collect your # books from the locker.}}} other {{books, plural, one {Your book is at the desk.} other {Your # books are at the desk.}}}}",
+      "access": "{pass, select, member {{mode, select, locker {Scan your library card.} other {Show your library card.}}} other {Use your pickup code.}}"
+    },
+    "pl": {
+      "ready": "{books, plural, one {# książka czeka} few {# książki czekają} many {# książek czeka} other {# książki czeka}}",
+      "collect": "{mode, select, locker {{books, plural, one {Odbierz książkę ze skrytki.} few {Odbierz # książki ze skrytki.} many {Odbierz # książek ze skrytki.} other {Odbierz # książki ze skrytki.}}} other {{books, plural, one {Odbierz książkę przy ladzie.} few {Odbierz # książki przy ladzie.} many {Odbierz # książek przy ladzie.} other {Odbierz # książki przy ladzie.}}}}",
+      "access": "{pass, select, member {{mode, select, locker {Zeskanuj kartę biblioteczną.} other {Pokaż kartę biblioteczną.}}} other {Użyj kodu odbioru.}}"
+    },
+    "zh-CN": {
+      "ready": "{books, number} 本书可取",
+      "collect": "{mode, select, locker {请到自助柜取书。} other {请到前台取书。}}",
+      "access": "{pass, select, member {{mode, select, locker {请刷借书证。} other {请出示借书证。}}} other {请使用取书码。}}"
+    }
+  },
+  "tests": [
+    {
+      "books": 1,
+      "mode": "locker",
+      "pass": "member"
+    },
+    {
+      "books": 12,
+      "mode": "locker",
+      "pass": "guest"
+    },
+    {
+      "books": 5,
+      "mode": "locker",
+      "pass": "member"
+    },
+    {
+      "books": 1,
+      "mode": "desk",
+      "pass": "guest"
+    },
+    {
+      "books": 22,
+      "mode": "desk",
+      "pass": "member"
+    },
+    {
+      "books": 5,
+      "mode": "desk",
+      "pass": "guest"
+    }
+  ]
+}

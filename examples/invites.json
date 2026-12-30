@@ -1,0 +1,40 @@
+{
+  "format": "pluraldeck/1",
+  "domains": {
+    "guests": {
+      "from": 0,
+      "to": 24
+    },
+    "session": [
+      "public",
+      "private"
+    ]
+  },
+  "values": {
+    "host": "Kit"
+  },
+  "exclude": [
+    {
+      "guests": 0,
+      "session": "private"
+    }
+  ],
+  "messages": {
+    "en": {
+      "summary": "{guests, plural, offset:1 =0 {Nobody has arrived.} =1 {Only <b>{host}</b> has arrived.} one {{host} and one other guest have arrived.} other {{host} and # other guests have arrived.}}",
+      "seats": "{session, select, private {{guests, plural, =0 {Waiting for the host.} other {Reserved seats.}}} other {{guests, selectordinal, =0 {No arrivals yet.} one {#st place} two {#nd place} few {#rd place} other {#th place}}}}",
+      "change": "{guests, plural, one {{guests, plural, =1 {Issue the first pass.} other {Check the count.}}} other {Collect passes.}}",
+      "location": "{guests, plural, =25 {Open the overflow room.} other {Main hall.}}"
+    }
+  },
+  "tests": [
+    {
+      "guests": 1,
+      "session": "public"
+    },
+    {
+      "guests": 3,
+      "session": "private"
+    }
+  ]
+}

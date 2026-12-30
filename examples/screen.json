@@ -1,0 +1,55 @@
+{
+  "format": "pluraldeck/1",
+  "domains": {
+    "finish": [
+      "matte",
+      "gloss"
+    ],
+    "trim": [
+      "border",
+      "full"
+    ],
+    "size": [
+      "square",
+      "portrait"
+    ],
+    "ink": [
+      "mono",
+      "color"
+    ]
+  },
+  "paths": [
+    "/prints/paper",
+    "/prints/mount",
+    "/prints/tone",
+    "/prints/crop",
+    "/prints/proof",
+    "/prints/file"
+  ],
+  "tests": [
+    {
+      "finish": "matte",
+      "trim": "border",
+      "size": "square",
+      "ink": "mono"
+    },
+    {
+      "finish": "matte",
+      "trim": "full",
+      "size": "portrait",
+      "ink": "mono"
+    },
+    {
+      "finish": "gloss",
+      "trim": "border",
+      "size": "portrait",
+      "ink": "color"
+    },
+    {
+      "finish": "gloss",
+      "trim": "full",
+      "size": "square",
+      "ink": "color"
+    }
+  ]
+}

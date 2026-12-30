@@ -1,0 +1,10 @@
+{
+  "prints": {
+    "paper": "{finish, select, matte {{trim, select, border {Matte with white border} other {Borderless matte}}} other {{trim, select, border {Glossy with white border} other {Borderless gloss}}}}",
+    "mount": "{finish, select, matte {{size, select, square {Square, textured stock} other {Portrait, textured stock}}} other {{size, select, square {Square, coated stock} other {Portrait, coated stock}}}}",
+    "tone": "{finish, select, matte {{ink, select, mono {Soft blacks} other {Gentle color}}} other {{ink, select, mono {Deep blacks} other {Vivid color}}}}",
+    "crop": "{trim, select, border {{size, select, square {Square with a white frame} other {Portrait with a white frame}}} other {{size, select, square {Full square} other {Full portrait}}}}",
+    "proof": "{trim, select, border {{ink, select, mono {Black & white proof with margins} other {Color proof with margins}}} other {{ink, select, mono {Full-bleed black & white proof} other {Full-bleed color proof}}}}",
+    "file": "{size, select, square {{ink, select, mono {Square grayscale file} other {Square color file}}} other {{ink, select, mono {Portrait grayscale file} other {Portrait color file}}}}"
+  }
+}

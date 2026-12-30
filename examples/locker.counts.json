@@ -1,0 +1,39 @@
+{
+  "format": "pluraldeck-counts/1",
+  "languages": 3,
+  "messages": 3,
+  "variables": 3,
+  "combinations": "96",
+  "permitted": "96",
+  "groups": 12,
+  "patterns": 12,
+  "branches": 36,
+  "reachable": 33,
+  "outside": {
+    "domain": 3,
+    "parent": 0,
+    "excluded": 0
+  },
+  "saved": 6,
+  "pinned": 0,
+  "covered": 32,
+  "missed": 1,
+  "plans": {
+    "append": {
+      "cases": 7,
+      "kept": 6,
+      "added": 1,
+      "lower": 7,
+      "minimal": true,
+      "reuseProven": true
+    },
+    "compact": {
+      "cases": 6,
+      "kept": 5,
+      "added": 1,
+      "lower": 6,
+      "minimal": true,
+      "reuseProven": true
+    }
+  }
+}
